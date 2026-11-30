@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a dorm-management demo that shows how overnight leave and meal requests move from the resident view to the staff desk.">
+  <meta name="theme-color" content="#124c3e">
+  <title>Digidorm · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="software-projects.css">
+  <script src="software-workflows.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="digidorm">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail"><div class="wrap">
+<header class="work-intro software-intro software-intro-featured">
+        <div class="software-intro-copy">
+          <p class="software-project-name">Digidorm</p>
+          <h1>Dorm management with school-specific rules</h1>
+          <p>Approved leave and meal changes update roll-call and kitchen rosters.</p>
+        </div>
+        <figure class="software-intro-feature">
+          <a href="assets/projects/digidorm/staff-dashboard.webp"><img src="assets/projects/digidorm/staff-dashboard.webp" width="1550" height="1129" alt="Japanese staff dashboard for Aoba Dorm with roll call, pending requests and dinner totals." fetchpriority="high"></a>
+        </figure>
+      </header>
+      <section class="software-workflow" aria-labelledby="feature-title">
+        <header class="software-workflow-header">
+          <h2 id="feature-title">Approve an overnight request</h2>
+          <p>Try a fictional request with Aoba Dorm’s guardian check on or off.</p>
+        </header>
+        <div class="software-workflow-grid" data-dorm-request>
+          <div class="workflow-controls">
+            <label class="workflow-check"><input type="checkbox" data-required-check checked> Require guardian confirmation</label>
+            <p class="workflow-status" role="status" data-request-status>Draft in the resident view. Staff have no request to approve yet.</p>
+            <div class="workflow-actions dorm-actions">
+              <button type="button" data-request-action="submit">Submit as resident</button>
+              <button type="button" data-request-action="confirm" disabled>Record guardian confirmation</button>
+              <button type="button" data-request-action="approve" disabled>Approve as staff</button>
+              <button type="button" class="workflow-secondary" data-request-action="reset">Reset example</button>
+            </div>
+          </div>
+          <div class="workflow-result">
+            <h3>Weekend leave</h3>
+            <dl class="workflow-metrics">
+              <div><dt>Departure</dt><dd>21 Nov</dd></div>
+              <div><dt>Return</dt><dd>23 Nov, 19:00</dd></div>
+              <div><dt>Destination</dt><dd>Family home</dd></div>
+            </dl>
+          </div>
+        </div>
+        <a class="text-link" href="https://toshizo-link.github.io/digidorm-demo/#student-leave">Open the resident view in Digidorm</a>
+      </section>
+      <section class="software-decisions" aria-labelledby="decisions-title" id="engineering-details">
+        <h2 id="decisions-title">Request state and approvals</h2>
+        <div class="software-decisions-grid">
+          <div><h3>Shared request records</h3><p>The JavaScript demo saves each request to localStorage. The resident history and staff queue read the same record.</p></div>
+          <div><h3>Configurable confirmation rules</h3><p>School settings can require staff to confirm overnight leave with a guardian or meal changes with the kitchen. Approved meal changes update the staff roster for that date.</p></div>
+        </div>
+        <figure class="system-diagram">
+          <figcaption><strong>Dorm request and approval flow</strong><span>The public demo uses a single browser and fictional records.</span></figcaption>
+          <div class="system-flow">
+            <div class="flow-stage">
+              <span class="stage-label">Resident view</span>
+              <div class="flow-node"><strong>Leave and meal forms</strong><small>Create pending requests</small></div>
+            </div>
+            <span class="flow-connector"><span>Pending request</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">Shared demo state</span>
+              <div class="flow-node"><strong>Requests and school settings</strong><small>One state object saved in localStorage</small></div>
+            </div>
+            <span class="flow-connector"><span>Record and policy</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">Staff review</span>
+              <div class="flow-node"><strong>Confirmation and approval</strong><small>Checks request status and school rules</small></div>
+            </div>
+            <span class="flow-connector"><span>Approved changes</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">Staff rosters</span>
+              <div class="flow-node"><strong>Roll call and meals</strong><small>Reflect approved changes for the relevant date</small></div>
+            </div>
+          </div>
+          <p class="flow-detail">Staff actions write changes back to the shared state. The resident’s request history reads the resulting status from that same record.</p>
+        </figure>
+        <div class="engineering-notes">
+          <details>
+            <summary>Hash routing and localStorage</summary>
+            <div class="engineering-detail"><p>The demo uses hash routes such as <code>#student-leave</code> and <code>#requests</code> to select the current view. Both render from one JavaScript object stored under <code>digidorm.aoba.demo.1</code>. The mobile view has a bottom resident dock and a collapsible staff menu.</p>
+                <p>If a saved payload cannot be parsed, the loader restores the fictional seed data. If a write is blocked, the demo keeps the current changes in memory and shows a notice.</p></div>
+          </details>
+          <details>
+            <summary>Approval checks and roster updates</summary>
+            <div class="engineering-detail"><p><code>requiredCheck</code> picks the confirmation field from the request type and school settings. The approve handler checks both that field and <code>pending</code> status before mutating the record. Approving today’s meal request changes the live roster. A later request updates that date’s meal choices.</p>
+                <p>Approved leave marks a resident away during the leave period only if they are still unchecked. An existing attendance entry is preserved.</p></div>
+          </details>
+          <details>
+            <summary>Resident-to-staff verification</summary>
+            <div class="engineering-detail"><p>The screenshots show a request submitted through the mobile resident form and opened through the desktop staff queue. Both views carry the same dates, return time and destination. The staff dialog shows the guardian check before approval becomes available.</p></div>
+          </details>
+        </div>
+        <div class="work-sources"><a href="https://toshizo-link.github.io/digidorm-demo/">Try the Digidorm demo</a> <a href="https://github.com/toshizo-link/digidorm-demo">View the demo source</a></div>
+      </section>
+      <section class="project-gallery" aria-labelledby="project-gallery-title">
+        <header class="project-gallery-header">
+          <h2 id="project-gallery-title">Resident and staff screens</h2>
+          <p>Desktop and mobile captures from the Japanese demo, using a fictional dorm and its seeded records.</p>
+        </header>
+        <div class="project-gallery-grid">
+          <figure class="project-shot">
+            <a href="assets/projects/digidorm/staff-requests.webp"><img src="assets/projects/digidorm/staff-requests.webp" width="1550" height="1129" alt="Japanese staff request list with pending leave and meal changes." loading="lazy"></a>
+            <figcaption><strong>Requests awaiting staff</strong><span>Staff can filter for pending leave, return-time or meal changes.</span></figcaption>
+          </figure>
+          <figure class="project-shot">
+            <a href="assets/projects/digidorm/roll-call.webp"><img src="assets/projects/digidorm/roll-call.webp" width="1550" height="1129" alt="Night roll-call screen with attendance by floor and room." loading="lazy"></a>
+            <figcaption><strong>Night roll call</strong><span>Attendance is organized by room, with approved absences visible to staff.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/digidorm/resident-home.webp"><img src="assets/projects/digidorm/resident-home.webp" width="780" height="1688" alt="Mobile resident home with a dinner card, attendance and shortcut tiles." loading="lazy"></a>
+            <figcaption><strong>The resident’s evening</strong><span>The mobile home screen surfaces dinner, return time and quick actions.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/digidorm/new-request.webp"><img src="assets/projects/digidorm/new-request.webp" width="780" height="1688" alt="Japanese mobile form for filing an overnight leave request." loading="lazy"></a>
+            <figcaption><strong>An overnight leave request</strong><span>Residents enter when they’ll leave, return and where they’ll stay.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/digidorm/resident-meals.webp"><img src="assets/projects/digidorm/resident-meals.webp" width="780" height="1688" alt="Mobile meal booking view with dinner options and pickup requests." loading="lazy"></a>
+            <figcaption><strong>Dinner arrangements</strong><span>A resident can request a meal change or save a portion for late pickup.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-wide">
+            <a href="assets/projects/digidorm/handoff.webp"><img src="assets/projects/digidorm/handoff.webp" width="1550" height="899" alt="Staff review dialog showing the newly submitted overnight leave request and a guardian confirmation step." loading="lazy"></a>
+            <figcaption><strong>The same request at the staff desk</strong><span>The submitted dates, return time and note appear in the staff review dialog.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-wide">
+            <a href="assets/projects/digidorm/kitchen-roster.webp"><img src="assets/projects/digidorm/kitchen-roster.webp" width="1550" height="1129" alt="Kitchen roster showing dinner counts and meal pickup records." loading="lazy"></a>
+            <figcaption><strong>Dinner service</strong><span>Kitchen staff work from the confirmed headcount, the roster and held meals.</span></figcaption>
+          </figure>
+          <figure class="project-shot">
+            <a href="assets/projects/digidorm/school-settings.webp"><img src="assets/projects/digidorm/school-settings.webp" width="1550" height="1129" alt="School settings screen with switches for approval and resident workflows." loading="lazy"></a>
+            <figcaption><strong>School rules</strong><span>Approval checkpoints and operational modules are configurable in the demo.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="mono">Takami Marsh · Product design &amp; prototyping</p>
+      <a href="index.html">Selected work <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline STEM practice with feedback tied to the answer a learner gives.">
+  <meta name="theme-color" content="#11152b">
+  <title>NeuroForge · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="software-projects.css">
+  <script src="software-workflows.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="neuroforge">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail">
+    <div class="wrap">
+      <header class="work-intro software-intro software-intro-featured">
+        <div class="software-intro-copy">
+          <p class="software-project-name">NeuroForge</p>
+          <h1>STEM practice with exact scoring and AI tutoring</h1>
+          <p>Seven SwiftUI labs support offline practice and rubric-based feedback.</p>
+        </div>
+        <figure class="software-intro-feature">
+          <a href="assets/projects/neuroforge/forge-home.webp"><img src="assets/projects/neuroforge/forge-home.webp" width="850" height="1847" alt="Dark Today screen showing an eight-minute daily practice plan and energy settings." fetchpriority="high"></a>
+        </figure>
+      </header>
+      <section class="software-workflow" aria-labelledby="feature-title">
+        <header class="software-workflow-header">
+          <h2 id="feature-title">Place a point on the distance graph</h2>
+          <p>A cart starts at the origin and travels 5 metres each second. Where is it after 2 seconds?</p>
+        </header>
+        <div class="software-workflow-grid" data-coordinate-workflow>
+          <form class="workflow-controls">
+            <div class="workflow-field-pair">
+              <label>Time (seconds)
+                <input type="number" name="time" min="0" max="6" step="1" required>
+              </label>
+              <label>Distance (metres)
+                <input type="number" name="distance" min="0" max="50" step="1" required>
+              </label>
+            </div>
+            <button type="submit">Check point</button>
+            <p class="workflow-status" role="status" data-coordinate-feedback>Both coordinates must be correct for credit.</p>
+          </form>
+          <div class="workflow-result">
+            <div class="coordinate-chart" aria-hidden="true">
+              <div class="coordinate-title">Distance (m)</div>
+              <div class="coordinate-axis-y"><span>50</span><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+              <div class="coordinate-plot">
+                <span class="coordinate-marker coordinate-baseline"></span>
+                <span class="coordinate-marker coordinate-response" hidden></span>
+              </div>
+              <div class="coordinate-axis-x"><span>0</span><span>2</span><span>4</span><span>6</span></div>
+              <div class="coordinate-title coordinate-title-time">Time (s)</div>
+            </div>
+            <p>Open dot · Given measurement at 1 second and 5 metres. Filled dot · Your submitted point.</p>
+          </div>
+        </div>
+      </section>
+      <section class="software-decisions" aria-labelledby="decisions-title" id="engineering-details">
+        <h2 id="decisions-title">Scoring and attempt storage</h2>
+        <div class="software-decisions-grid">
+          <div><h3>Exact coordinate scoring</h3><p>A shared response schema checks the same integer point whether entered on the SwiftUI graph or through labeled controls. Its expected pair comes from the one-second baseline and the requested time.</p></div>
+          <div><h3>Attempt persistence</h3><p>SwiftData keeps the original response and result. Reflections are saved separately, and open-ended responses stay available while AI rubric grading is pending. I added evaluation and provider tests, content-manifest tooling, and TestFlight export options.</p></div>
+        </div>
+        <figure class="system-diagram">
+          <figcaption><strong>Exercise submission and grading paths</strong></figcaption>
+          <div class="system-flow">
+            <div class="flow-stage">
+              <span class="stage-label">SwiftUI session</span>
+              <div class="flow-node"><strong>Exercise response</strong><small>Typed answer and versioned exercise</small></div>
+            </div>
+            <span class="flow-connector"><span>Response and exercise</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">Scoring route</span>
+              <div class="flow-node"><strong>Exact scoring engine</strong><small>Numeric and structured responses</small></div>
+              <div class="flow-node"><strong>AI rubric grading</strong><small>Evaluates written explanations</small></div>
+            </div>
+            <span class="flow-connector"><span>Accepted score or pending state</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">On-device storage</span>
+              <div class="flow-node"><strong>Attempt history</strong><small>Stores the response and accepted result</small></div>
+              <div class="flow-node"><strong>Session checkpoint</strong><small>Retains a pending answer for retry</small></div>
+            </div>
+          </div>
+          <p class="flow-detail">The AI path checkpoints the submitted answer before the grading request. A pending grade can be retried with the original answer.</p>
+        </figure>
+        <div class="engineering-notes">
+          <details>
+            <summary>Graph schema and scoring bounds</summary>
+            <div class="engineering-detail"><p><code>NFGraphConstructionContract</code> stores the one-second baseline, target time and axis bounds. The evaluator expects <code>(targetX, baseline.y × targetX)</code>. Both coordinates must match to earn credit on the 0–6 second by 0–50 metre grid.</p>
+                <p>The exercise is tagged with schema 4, generator revision 7, and graph policy 1. The compatibility check validates those versions along with the response schema and the supplied table.</p></div>
+          </details>
+          <details>
+            <summary>Pointer and keyboard test coverage</summary>
+            <div class="engineering-detail"><p>Pointer positions snap to bounded integer coordinates. Labeled controls increment the same values, so both methods serialize to the same <code>logicState</code> response. The learner’s answer starts empty, separately from the given point.</p>
+                <p>The test oracle tries all 357 grid positions for eight seeds in English and Japanese. It checks that exactly one point earns credit and compares pointer and keyboard encodings at 180, 390, and 1,400 points wide.</p>
+                <p><a href="https://raw.githubusercontent.com/Zacro-Technologies/NeuroForge/cd21e87cb7909ab9bfe2e5713977462c8ebf5aad/Tests/ContentImprovementRegressionTests.swift">Graph regression tests</a></p></div>
+          </details>
+          <details>
+            <summary>Grading retries and reflection records</summary>
+            <div class="engineering-detail"><p>Reflections append a supplemental record keyed to the original attempt. Recovery tests check that transient grading failure retains the exact request for retry and that saving a later reflection preserves the original score.</p></div>
+          </details>
+        </div>
+        <div class="work-sources"><a href="https://github.com/Zacro-Technologies/NeuroForge">Project repository</a> <a href="https://raw.githubusercontent.com/Zacro-Technologies/NeuroForge/cd21e87cb7909ab9bfe2e5713977462c8ebf5aad/Sources/TrainingEngine/NFExerciseContractMetadata.swift">Graph response contract</a></div>
+      </section>
+      <section class="project-gallery" aria-labelledby="project-gallery-title">
+        <header class="project-gallery-header">
+          <h2 id="project-gallery-title">Practice, feedback and review</h2>
+          <p>iPhone simulator captures trace the app from choosing a lab to reviewing what the learner actually entered.</p>
+        </header>
+        <div class="project-gallery-grid">
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/neuroforge/practice-labs.webp"><img src="assets/projects/neuroforge/practice-labs.webp" width="750" height="1334" alt="Dark Practice screen with search and a Mental Mathematics recommendation." loading="lazy"></a>
+            <figcaption><strong>Practice labs</strong><span>The searchable practice view recommends a lab and keeps individual skills within reach.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/neuroforge/welcome.webp"><img src="assets/projects/neuroforge/welcome.webp" width="850" height="1847" alt="Welcome screen listing six practice areas, with an option to try a sample." loading="lazy"></a>
+            <figcaption><strong>First launch</strong><span>The welcome screen introduces the practice areas and lets a learner try a sample before setup.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/neuroforge/graph-feedback.webp"><img src="assets/projects/neuroforge/graph-feedback.webp" width="750" height="1334" alt="Distance graph feedback explaining why the expected coordinate is two seconds and ten metres." loading="lazy"></a>
+            <figcaption><strong>Coordinate feedback</strong><span>The result compares the submitted coordinate with the expected time and distance.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/neuroforge/chart-retrieval.webp"><img src="assets/projects/neuroforge/chart-retrieval.webp" width="750" height="1334" alt="Retrieval-practice prompt with a violet bar chart and its observation table." loading="lazy"></a>
+            <figcaption><strong>Chart reading</strong><span>Some exercises ask learners to read data before recalling the result.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/neuroforge/spatial-feedback.webp"><img src="assets/projects/neuroforge/spatial-feedback.webp" width="750" height="1334" alt="Spatial transformation result marking the coordinate negative seventeen, three as correct." loading="lazy"></a>
+            <figcaption><strong>Spatial reasoning</strong><span>Feedback ties a point to the rotation and axes shown in the exercise.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/neuroforge/scientific-reasoning.webp"><img src="assets/projects/neuroforge/scientific-reasoning.webp" width="750" height="1334" alt="Scientific reasoning result explaining why observations alone cannot prove causation." loading="lazy"></a>
+            <figcaption><strong>Scientific reasoning</strong><span>A correct answer is explained in terms of the evidence and what it supports.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/neuroforge/answer-review.webp"><img src="assets/projects/neuroforge/answer-review.webp" width="750" height="1334" alt="Saved-answer review from an earlier Mental Math practice session." loading="lazy"></a>
+            <figcaption><strong>Revisit an attempt</strong><span>The review view retains the original response, timing and feedback.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="mono">Takami Marsh · Product design &amp; prototyping</p>
+      <a href="index.html">Selected work <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

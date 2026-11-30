@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Touch Across Miles hardware prototype, from the compact geared actuator to the pressure-sensing firmware.">
+  <meta name="theme-color" content="#fbf3f6">
+  <title>T&amp;M Prototype · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="physical-projects.css">
+  <script src="tm-inspect.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+</head>
+<body data-project="prototype">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="tm tm-prototype">
+    <section class="wrap tm-stage tm-hero" aria-labelledby="prototype-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Touch Across Miles · Prototype</p>
+        <h1 id="prototype-title">Closed-loop haptics for remote touch</h1>
+        <p>The receiving firmware uses local force feedback to regulate a geared actuator.</p>
+        <a class="button" href="casing.html">See the enclosure</a>
+      </div>
+      <figure>
+        <a href="assets/open.png"><img src="assets/open.png" width="1600" height="1260" alt="Exploded CAD view of the compact case with the upper shell lifted from the electronics and wrist sole"></a>
+        <figcaption class="image-label">Straight-wall CAD · Lifted upper shell</figcaption>
+      </figure>
+    </section>
+
+    <nav class="wrap tm-section-links" aria-label="Prototype sections">
+      <a href="#prototype-views">Assembly</a>
+      <a href="#tap-mechanism">Actuator</a>
+      <a href="#firmware-control">Firmware</a>
+    </nav>
+
+    <section class="wrap tm-inspector" aria-labelledby="prototype-views" data-tm-viewer>
+      <header class="project-gallery-header">
+        <h2 id="prototype-views">Compact assembly views</h2>
+      </header>
+      <fieldset hidden>
+        <legend>Assembly view</legend>
+        <label class="tm-view-choice"><input type="radio" name="prototype-view" value="prototype-crown">Crown</label>
+        <label class="tm-view-choice"><input type="radio" name="prototype-view" value="prototype-internals" checked>Internals</label>
+        <label class="tm-view-choice"><input type="radio" name="prototype-view" value="prototype-wrist">Wrist side</label>
+      </fieldset>
+      <div class="project-gallery-grid">
+        <figure class="project-shot project-shot-wide cad-shot" id="prototype-crown" data-tm-view>
+          <a href="assets/projects/casing/shell-render.webp"><img src="assets/projects/casing/shell-render.webp" width="1240" height="850" alt="Bare upper housing with an oval silicone membrane and a slide-on rail" loading="lazy"></a>
+          <figcaption><strong>Finger input</strong><span>The oval silicone membrane sits beneath the knit. A press pushes the membrane against the local force sensor, which rests on a rigid backing.</span></figcaption>
+        </figure>
+        <figure class="project-shot project-shot-wide cad-shot" id="prototype-internals" data-tm-view>
+          <a href="assets/projects/casing/internal-layout.webp"><img src="assets/projects/casing/internal-layout.webp" width="1190" height="780" alt="Overhead CAD render showing the controller, motor and routed leads inside the compact body" loading="lazy"></a>
+          <figcaption><strong>Electronics layout</strong><span>The narrower cell leaves a lane for the gearmotor. A bridge supported by the case carries the XIAO nRF52840 and passive board above the cell.</span></figcaption>
+        </figure>
+        <figure class="project-shot project-shot-wide cad-shot" id="prototype-wrist" data-tm-view>
+          <a href="assets/wrist.png"><img src="assets/wrist.png" width="1500" height="950" alt="Wrist-side CAD of the shell showing the soft tapping pad and round magnetic charging receiver" loading="lazy"></a>
+          <figcaption><strong>Wrist pad and charge receiver</strong><span>The pad and charger share the wrist sole. The feedback sensor sits inside, in the path that carries the load to the pad.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap block split proto-layout" aria-labelledby="tap-mechanism">
+      <div class="prose">
+        <p class="eyebrow">Mechanical design</p>
+        <h2 id="tap-mechanism">Cam and pushrod assembly</h2>
+        <p>Putting the pad under the cam freed the space occupied by the earlier rocker. A guided shoe sends the load through a compliant button and a force sensor to the pushrod.</p>
+      </div>
+      <figure class="project-shot cad-shot">
+        <a href="assets/projects/prototype/compact-actuator-stack.webp"><img src="assets/projects/prototype/compact-actuator-stack.webp" width="1080" height="740" alt="Compact CAD drive stack with an eccentric cam above the shoe, compliant button, force sensor, and guided pushrod" loading="lazy"></a>
+        <figcaption><strong>Compact geared drive</strong><span>The cam has 0.40 mm of nominal lift.</span></figcaption>
+      </figure>
+      <details class="tm-spec-note">
+        <summary>Actuator travel limits and planned tests</summary>
+        <p>The CAD limits the shoe to 0.46 mm of travel. With the compliant button at rest, the pad has 0.50 mm to the outward stop and 0.07 mm to the inward stop. A separate force sensor measures the actuator load so it can be evaluated independently of the press under the band.</p>
+        <p>Loaded force and return still need a bench check. A powered-off gearmotor can leave the pad extended, so the planned release check locks the cam high and tests whether opening the donor clasp unloads the fixture.</p>
+        <a class="text-link" href="casing.html#drive">See the wrist-contact study</a>
+      </details>
+    </section>
+
+    <section class="wrap tm-evidence" id="firmware-control" aria-labelledby="firmware-title">
+      <header>
+        <p class="eyebrow">Embedded control</p>
+        <h2 id="firmware-title">Pressure feedback and motor control</h2>
+        <p>Bluetooth carries pressure levels. The XIAO nRF52840 sets motor duty and stops the press phase when the feedback sensor reaches the target force.</p>
+      </header>
+      <dl class="tm-measures">
+        <div><dt>Sensor loop</dt><dd>5 ms</dd></div>
+        <div><dt>Stale input cutoff</dt><dd>300 ms</dd></div>
+        <div><dt>Pressure packet</dt><dd>7 bytes</dd></div>
+      </dl>
+      <details class="tm-spec-note">
+        <summary>Pressure filtering and reconnect handling</summary>
+        <p><code>LocalPressure</code> runs a first-order filter with a quarter-step update and separate press and release thresholds. It maps an active press to 1–1000 and reserves zero for release. The seven-byte frame carries a version, a 32-bit sequence and a 16-bit pressure level.</p>
+        <p><code>RemoteStream</code> requires a zero frame after reconnect before it accepts a press. It rejects duplicate and out-of-order sequence numbers, accepts wraparound, and preserves a release when input updates arrive between sensor reads.</p>
+      </details>
+      <details class="tm-spec-note">
+        <summary>Motor shutoff logic and C++ host tests</summary>
+        <p>Zero pressure, a disconnect or a stale packet turns the drive off. An invalid feedback reading, excessive force or a press timeout latches the controller in its fault state.</p>
+        <p class="tm-code-label"><code>controller.h</code> · Drive shutoff in <code>TapController::update</code></p>
+        <pre><code>if (inhibitMotion || stopped || remote.level == 0 || now - remote.receivedAt &gt;= config_.staleMs) {
+    state_ = State::Idle;
+    return off();
+}</code></pre>
+        <p>The C++ host suite passes sequence wraparound, stale input, release and drive cutoff tests using a mock motor and sensor. The iPhone app receives local pressure over Bluetooth LE. The two-phone relay and destination write path remain open.</p>
+      </details>
+    </section>
+
+    <section class="wrap tm-evidence" aria-labelledby="prototype-status">
+      <header><h2 id="prototype-status">Prototype validation status</h2></header>
+      <div class="tm-review-grid">
+        <article>
+          <p class="eyebrow">Physical fit</p>
+          <h3>Donor clasp fit</h3>
+          <p>A printed B5 coupon held the slider steady. The donor clasp closed on the green A5 shell.</p>
+        </article>
+        <article>
+          <p class="eyebrow">CAD verification</p>
+          <h3>Band interface verification</h3>
+          <p>The straight-wall model preserves the fitted rail geometry and clasp contact through 11 sampled angles.</p>
+        </article>
+        <article>
+          <p class="eyebrow">Next bench checks</p>
+          <h3>Force and enclosure closure tests</h3>
+          <p>Measure loaded force and release off-wrist. Dry-close the case with the actual sensor terminals and harness installed.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p class="mono">Takami Marsh</p><a href="index.html">Selected work</a></div>
+  </footer>
+</body>
+</html>

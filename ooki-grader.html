@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A desk for teachers to receive scanned tests, review marks, and send results home.">
+  <meta name="theme-color" content="#113a35">
+  <title>Ooki Grader · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="software-projects.css">
+  <script src="software-workflows.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="ooki-grader">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail">
+    <div class="wrap">
+      <header class="work-intro software-intro software-intro-featured">
+        <div class="software-intro-copy">
+          <p class="software-project-name">Ooki Grader</p>
+          <h1>School-hosted grading for scanned exams</h1>
+          <p>Teachers review proposed grades and export Japanese result PDFs.</p>
+        </div>
+        <figure class="software-intro-feature">
+          <a href="assets/projects/ooki-grader/grading-workspace.webp"><img src="assets/projects/ooki-grader/grading-workspace.webp" width="1580" height="930" alt="Grading workspace with PDF thumbnails, a question list and grading controls." fetchpriority="high"></a>
+        </figure>
+      </header>
+      <section class="software-workflow" aria-labelledby="feature-title">
+        <header class="software-workflow-header">
+          <h2 id="feature-title">Correct a transcription</h2>
+          <p>The sample scan reads <span lang="ja">太平洋</span> (Pacific Ocean). The software captured <span lang="ja">太西洋</span>. Correct the text, then record the points and reason.</p>
+        </header>
+        <div class="software-workflow-grid" data-grade-workflow>
+          <form class="workflow-controls">
+            <label>Transcription
+              <input name="transcription" value="太西洋" lang="ja" required maxlength="40">
+            </label>
+            <div class="workflow-field">
+              <label for="grade-points">Points for this answer</label>
+              <select id="grade-points" name="points"><option value="0">0 of 2</option><option value="1">1 of 2</option><option value="2">2 of 2</option></select>
+            </div>
+            <div class="workflow-field">
+              <label for="grade-reason">Review reason</label>
+              <select id="grade-reason" name="reason" required>
+                <option value="">Choose a reason</option>
+                <option value="Transcription corrected">Transcription corrected</option>
+                <option value="Partial credit">Partial credit</option>
+                <option value="Teacher judgment">Teacher judgment</option>
+              </select>
+            </div>
+            <button type="submit">Save review</button>
+          </form>
+          <div class="workflow-result">
+            <h3>Result preview</h3>
+            <dl class="workflow-metrics">
+              <div><dt>Original proposal</dt><dd>0 of 2</dd></div>
+              <div><dt>Other answers</dt><dd>18 of 18</dd></div>
+              <div><dt>Submission total</dt><dd data-grade-total>18 of 20</dd></div>
+            </dl>
+            <p class="workflow-status" role="status" data-grade-status>Pending teacher review.</p>
+            <div class="workflow-actions">
+              <button type="button" data-finalize disabled>Finalize sample result</button>
+              <button type="button" class="workflow-secondary" data-grade-reset>Reset example</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="software-decisions" aria-labelledby="decisions-title" id="engineering-details">
+        <h2 id="decisions-title">Grading and export architecture</h2>
+        <div class="software-decisions-grid">
+          <div><h3>Review queues and finalization</h3><p>The React workspace separates student matching, grading exceptions, and finalization. Answer overrides include the result revision so the ASP.NET Core service can reject stale edits. Finalization rechecks assignments, duplicates, required reviews, and totals.</p></div>
+          <div><h3>Report export on the school host</h3><p>I worked on review links and report export for this pre-production application. A durable job builds a ZIP of Japanese PDFs and a UTF-8 manifest from selected or filtered results. The Windows host persists work in SQLite.</p></div>
+        </div>
+        <figure class="system-diagram">
+          <figcaption><strong>School-hosted grading pipeline</strong></figcaption>
+          <div class="system-flow">
+            <div class="flow-stage">
+              <span class="stage-label">Staff browser</span>
+              <div class="flow-node"><strong>React teacher workspace</strong><small>Uploads scans to the school host</small></div>
+            </div>
+            <span class="flow-connector"><span>Scanned answers</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">ASP.NET Core host</span>
+              <div class="flow-node"><strong>Submission preprocessing</strong><small>Prepares retained pages for grading</small></div>
+              <div class="flow-node"><strong>Grading workers</strong><small>Generate proposed scores and flags</small></div>
+            </div>
+            <span class="flow-connector"><span>Grading proposals</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">Teacher review</span>
+              <div class="flow-node"><strong>Review and finalization</strong><small>Checks identity, overrides and totals</small></div>
+            </div>
+            <span class="flow-connector"><span>Finalized results</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">Report jobs</span>
+              <div class="flow-node"><strong>PDF and ZIP exports</strong><small>Build reports from finalized results</small></div>
+            </div>
+          </div>
+          <p class="flow-detail">The Windows host retains scans and uses SQLite for job and review state. Grading workers can call a configured AI provider.</p>
+        </figure>
+        <div class="engineering-notes">
+          <details>
+            <summary>Revision checks for overrides</summary>
+            <div class="engineering-detail"><p>An override sends <code>sourceResultRevision</code>, points in thousandths, a reason, and any changed transcription. If another edit has changed the revision, HTTP 412 prompts staff to reload the result. The server rechecks identity, duplicates, outstanding reviews, and score totals before finalization.</p></div>
+          </details>
+          <details>
+            <summary>Export snapshots and worker leases</summary>
+            <div class="engineering-detail"><p>The export freezes the selected submissions and the revisions of their student, template, session, and finalized grading result. The worker acquires a lease, validates those revisions, and stages the result PDFs and UTF-8 manifest. If a finalized result changes during the job, the export is marked superseded and a partial archive never becomes downloadable.</p></div>
+          </details>
+          <details>
+            <summary>Review and export integration tests</summary>
+            <div class="engineering-detail"><p><code>GradingWorkspaceEndpointsTests</code> cover atomic bulk confirmation and reject stale or incomplete snapshots without writes. <code>BulkTranscriptExportTests</code> cover idempotent worker redelivery, source revision changes during render, and leases that expire at the attempt limit.</p></div>
+          </details>
+        </div>
+        <div class="work-sources"><a href="https://github.com/toshizo-link/upgraded-ooki-grader">Upgraded Ooki Grader repository</a> <a href="https://raw.githubusercontent.com/toshizo-link/upgraded-ooki-grader/03dc01ab73741eb10ad11c2aaa419e39b3626241/src/OokiGrader.Web/src/pages/ReviewPage.tsx">Review page source</a></div>
+      </section>
+      <section class="project-gallery" aria-labelledby="project-gallery-title">
+        <header class="project-gallery-header">
+          <h2 id="project-gallery-title">Teacher review and report export</h2>
+          <p>Local captures from the React and ASP.NET Core application show fictional submissions and the report job.</p>
+        </header>
+        <div class="project-gallery-grid">
+          <figure class="project-shot">
+            <a href="assets/projects/ooki-grader/intake-completed.webp"><img src="assets/projects/ooki-grader/intake-completed.webp" width="1280" height="1242" alt="Test session with a completed ordered-scan batch and processing outcomes." loading="lazy"></a>
+            <figcaption><strong>A completed scan batch</strong><span>The test session shows which submitted pages made it through processing.</span></figcaption>
+          </figure>
+          <figure class="project-shot">
+            <a href="assets/projects/ooki-grader/name-review.webp"><img src="assets/projects/ooki-grader/name-review.webp" width="1280" height="933" alt="Name review screen with a scan and a fictional student selected." loading="lazy"></a>
+            <figcaption><strong>Verify the student match</strong><span>Staff compare the identity area of the scan with the selected student before assignment.</span></figcaption>
+          </figure>
+          <figure class="project-shot">
+            <a href="assets/projects/ooki-grader/bulk-grade-confirm.webp"><img src="assets/projects/ooki-grader/bulk-grade-confirm.webp" width="1280" height="754" alt="Bulk confirmation dialog over a two-page grading workspace." loading="lazy"></a>
+            <figcaption><strong>Confirm a reviewed set</strong><span>The workspace asks staff to confirm a specific set of results before applying the bulk action.</span></figcaption>
+          </figure>
+          <figure class="project-shot">
+            <a href="assets/projects/ooki-grader/archive-preview.webp"><img src="assets/projects/ooki-grader/archive-preview.webp" width="1280" height="889" alt="Bulk export preview showing the number of fictional students and results." loading="lazy"></a>
+            <figcaption><strong>Preview the export scope</strong><span>The export preview names the scope and counts the students and results before the job starts.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-wide">
+            <a href="assets/projects/ooki-grader/archive-ready.webp"><img src="assets/projects/ooki-grader/archive-ready.webp" width="1440" height="1000" alt="Completed bulk report job with a download control for the ZIP." loading="lazy"></a>
+            <figcaption><strong>Collect the generated archive</strong><span>The final dialog shows the completed export and offers its download.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="mono">Takami Marsh · Product design &amp; prototyping</p>
+      <a href="index.html">Selected work <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

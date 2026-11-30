@@ -1,0 +1,376 @@
+.portfolio-home {
+  --paper: #f7f5ee;
+  --ink: #21211e;
+  --line: #d4cfc1;
+  --accent: #a0442b;
+}
+
+.portfolio-home .masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .34fr);
+  align-items: end;
+  gap: clamp(16px, 4vw, 64px);
+  padding-block: clamp(28px, 4vw, 64px);
+}
+
+.portfolio-home .masthead .eyebrow { margin-bottom: 10px; }
+
+.portfolio-home .home-title {
+  margin: 0;
+  font-size: clamp(46px, 8.3vw, 122px);
+  line-height: .98;
+}
+
+.portfolio-home .masthead > p {
+  margin: 0 0 2px;
+  max-width: 30ch;
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.45;
+}
+
+.hardware-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .81fr) minmax(0, 1.19fr);
+  align-items: center;
+  min-height: clamp(360px, 36vw, 510px);
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 70% 46%, #f5e7e7 0%, #ead0d5 63%, #dcb9c3);
+  color: #3c222d;
+  border-radius: clamp(16px, 3vw, 36px);
+}
+
+.hardware-feature .feature-content { padding: clamp(24px, 5vw, 68px); padding-right: 0; }
+.hardware-feature .eyebrow { color: #6a3e51; }
+.hardware-feature h2 {
+  max-width: 12ch;
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(46px, 5.8vw, 84px);
+  line-height: .88;
+  margin: 0;
+}
+
+.hardware-feature-heading > p:last-child { max-width: 31ch; margin: 16px 0 20px; }
+.hardware-feature .featured-links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.hardware-feature .button { border-radius: 100px; color: #fff8f8; background: #3f2530; }
+.hardware-feature figure { min-width: 0; position: relative; }
+.hardware-feature img { transform: scale(1.02); filter: drop-shadow(0 21px 20px #4c23313d); }
+.hardware-feature figcaption {
+  position: absolute;
+  right: clamp(14px, 3vw, 46px);
+  bottom: 5px;
+  font-size: .75rem;
+  color: #5d3c49;
+}
+
+.portfolio-home .section-head { margin-bottom: 28px; }
+.tsu-home-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(17px, 4vw, 58px);
+  margin-bottom: clamp(32px, 5vw, 60px);
+  border-radius: 18px;
+  padding: clamp(18px, 4vw, 48px);
+  color: #e3f8ff;
+  background: #20282e;
+}
+.tsu-home-feature .eyebrow { color: #a6deea; margin-bottom: 8px; }
+.tsu-home-feature h3 {
+  margin-bottom: 10px;
+  font: 700 clamp(32px, 4.4vw, 64px)/1.15 Kaisotai, sans-serif;
+  letter-spacing: .005em;
+}
+.tsu-home-feature h3 span { display: block; font-size: .55em; }
+.tsu-home-feature p { max-width: 35ch; }
+.tsu-home-feature .work-sources { align-items: center; }
+.tsu-home-feature .button { background: #a6deea; color: #15282f; border-radius: 5px; }
+.tsu-home-art img { border-radius: 8px; }
+
+.home-projects {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(30px, 5vw, 65px) clamp(14px, 2.4vw, 31px);
+}
+
+.home-project {
+  display: block;
+  min-width: 0;
+  grid-column: span 4;
+  text-decoration: none;
+}
+
+.home-project.home-wide { grid-column: span 6; }
+
+.home-art {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  padding: 6%;
+  border-radius: 12px;
+  background: var(--art-paper, #eeebe2);
+}
+
+.home-wide .home-art { aspect-ratio: 5 / 3; }
+.home-art img { width: 100%; height: 100%; min-height: 0; object-fit: contain; transition: transform .28s ease; }
+.home-project:hover img { transform: scale(1.03); }
+.home-project:hover h3 { text-decoration: underline; text-underline-offset: .13em; }
+.home-project-copy { padding-top: 14px; }
+.home-project-copy .eyebrow { margin: 0 0 5px; color: var(--muted); }
+.home-project-copy h3 { margin: 0 0 5px; }
+.home-project-copy > p:last-child { margin: 0; max-width: 49ch; }
+
+.ooki-art { --art-paper: #d7e9e4; }
+.ooki-art img, .dorm-art img, .browser-art img, .track-art img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 5px;
+  box-shadow: 0 10px 18px #2634412b;
+}
+.neuroforge-art {
+  --art-paper: #18182f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5%;
+}
+.neuroforge-art img { width: auto; max-width: 44%; max-height: 100%; border-radius: 8px; }
+.coast-art, .digits-art, .composer-art { padding: 0; }
+.coast-art img { object-fit: cover; }
+.coast-art { position: relative; }
+.coast-art img + img {
+  position: absolute;
+  right: 5%;
+  bottom: 6%;
+  width: 72%;
+  height: auto;
+  border: 2px solid #eff7fc;
+  border-radius: 7px;
+  box-shadow: 0 4px 15px #0e172775;
+}
+.waves-art { --art-paper: #eae7de; }
+.browser-art { --art-paper: #d8d9e7; }
+.dorm-art { --art-paper: #dce8df; }
+.keepsake-art { --art-paper: #e0e6d8; }
+.track-art { --art-paper: #d3e4ee; }
+.digits-art { --art-paper: #111913; }
+.composer-art { --art-paper: #f7efe1; }
+.hardware-block { border-top: 1px solid var(--line); }
+.hardware-art { --art-paper: #ecd9dc; }
+.casing-art { --art-paper: #dde6ee; }
+.hardware-art.commercial-art { display: grid; min-height: auto; grid-template-columns: 1fr; background: #f4e5da; }
+.hardware-art.commercial-art img { padding: 0; grid-column: 1; grid-row: 1; }
+
+@media (max-width: 1000px) {
+  .portfolio-home .masthead { grid-template-columns: 1fr; }
+  .portfolio-home .masthead > p { max-width: 49ch; }
+  .portfolio-home .home-title { font-size: clamp(48px, 10vw, 100px); }
+  .home-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-project, .home-project.home-wide { grid-column: auto; }
+  .home-wide .home-art { aspect-ratio: 16 / 11; }
+}
+
+@media (max-width: 640px) {
+  .portfolio-home .masthead { padding-block: 24px; }
+  .hardware-feature, .tsu-home-feature { grid-template-columns: 1fr; }
+  .hardware-feature .feature-content { padding: 25px 24px 0; }
+  .hardware-feature h2 { font-size: clamp(38px, 10.5vw, 56px); }
+  .hardware-feature-heading > p:last-child { margin: 10px 0 0; }
+  .hardware-feature img { max-height: 255px; object-fit: contain; transform: none; }
+  .hardware-feature figcaption { position: static; text-align: right; padding: 0 15px 14px; }
+  .tsu-home-feature { gap: 20px; }
+  .home-projects { grid-template-columns: minmax(0, 1fr); }
+  .home-art, .home-wide .home-art { aspect-ratio: 16 / 10; }
+}
+
+.hardware-feature .enclosure-viewer {
+  padding: clamp(16px, 3vw, 36px);
+}
+.enclosure-stage {
+  position: relative;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+}
+.enclosure-stage img, .enclosure-stage canvas {
+  width: 100%;
+  height: auto;
+  transform: none;
+  max-height: none;
+  filter: drop-shadow(0 12px 12px #542f3a23);
+}
+.enclosure-stage img { pointer-events: none; }
+.enclosure-stage canvas { position: absolute; inset: 0; }
+.hardware-feature .enclosure-viewer figcaption {
+  position: static;
+  padding: 12px 0 0;
+  border-top: 1px solid #916b783b;
+  text-align: left;
+  font-size: .9rem;
+  max-width: 56ch;
+}
+.enclosure-viewer figcaption > strong { font-weight: 600; }
+.rotation-controls { display: flex; align-items: center; gap: 12px; margin-top: .55rem; }
+.rotation-controls[hidden], .enclosure-stage [hidden] { display: none; }
+.rotation-controls input { flex: 1; accent-color: #663c50; min-width: 3rem; cursor: pointer; height: 32px; }
+.rotation-controls output { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.experience-section {
+  display: grid;
+  grid-template-columns: minmax(0,.65fr) minmax(0,1fr);
+  gap: clamp(18px, 5vw, 80px);
+  align-items: start;
+  padding-block: clamp(32px, 5vw, 64px);
+  border-block: 1px solid var(--line);
+}
+.experience-section h2 { margin-bottom: 6px; }
+.experience-role { font-size: 1.1rem; font-weight: 650; }
+.experience-section p { margin-top: 0; }
+@media (max-width: 640px) {
+  .experience-section { grid-template-columns: 1fr; }
+  .hardware-feature .enclosure-viewer { padding: 0 22px 22px; }
+  .enclosure-stage img { max-height: none; }
+}
+
+.hardware-feature-heading { grid-area: heading; align-self: end; padding: clamp(24px,4vw,56px) 0 0 clamp(24px,5vw,68px); }
+.hardware-feature { grid-template-areas: "heading model" "description model"; }
+.hardware-feature .feature-content { grid-area: description; align-self: start; padding-top: 0; }
+.hardware-feature .enclosure-viewer { grid-area: model; }
+.enclosure-stage { max-width: 650px; margin-inline: auto; }
+@media (max-width: 640px) {
+  .hardware-feature { grid-template-areas: "heading" "model" "description"; }
+  .hardware-feature-heading { padding: 24px 24px 0; }
+  .hardware-feature .enclosure-viewer { padding-block: 0 12px; }
+  .hardware-feature .feature-content { padding: 0 24px 24px; }
+}
+
+/* The model shares the page grid with its controls at every size. */
+.hardware-feature {
+  background: #eedadd;
+  border: 1px solid #dac7c9;
+}
+.hardware-feature h2 { max-width: 10ch; line-height: .98; }
+.hardware-feature-heading > .eyebrow { margin-bottom: 12px; }
+.hardware-feature .enclosure-viewer { padding: clamp(16px, 2.5vw, 32px); }
+.assembly-plate {
+  position: relative;
+  background-color: #f6edef;
+  background-image: linear-gradient(#6c4f570c 1px, transparent 1px), linear-gradient(90deg, #6c4f570c 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-block: 1px solid #6c4f572e;
+}
+.internal-stage, .enclosure-stage { max-width: 660px; margin-inline: auto; }
+.hardware-feature .internal-stage img { width: 100%; height: auto; max-height: none; transform: none; filter: drop-shadow(0 6px 5px #53393f22); }
+.assembly-views, .project-filters { display: inline-flex; width: fit-content; max-width: 100%; padding: 0; margin: 0; border: 0; }
+.assembly-views label, .project-filters label {
+  position: relative; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  padding: 8px 14px; min-height: 44px; line-height: 1.2; font-size: .875rem; font-weight: 650;
+}
+.assembly-views input, .project-filters input {
+  position: absolute; width: 1px; height: 1px; opacity: 0;
+}
+.assembly-views label:has(:focus-visible), .project-filters label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: -4px; }
+.assembly-views { display: flex; margin-left: auto; }
+.assembly-views label { border-bottom: 2px solid transparent; color: #62444d; }
+.assembly-views label:has(:checked) { border-color: #402730; color: #38222a; }
+.hardware-feature .enclosure-viewer figcaption {
+  border: 0; max-width: none; padding: 0; min-height: 46px;
+  display: flex; align-items: center;
+}
+.layout-caption { font: .77rem/1.35 var(--mono); letter-spacing: .015em; }
+.layout-caption span { opacity: .65; }
+.rotation-controls { width: 100%; margin: 0; }
+.rotation-controls input { height: 44px; }
+.hardware-case { grid-column: span 4; min-width: 0; }
+.case-evidence { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; font-size: .88rem; font-weight: 650; }
+.software-heading { flex-wrap: wrap; align-items: center; }
+.project-filters { border: 1px solid var(--line); border-radius: 30px; }
+.project-filters label { min-width: 48px; border-radius: 30px; }
+.project-filters label:has(:checked) { color: var(--paper); background: var(--ink); }
+.portfolio-home .tsu-home-feature h3 { font: 650 clamp(1.85rem, 3.8vw, 3.7rem)/1.06 Manrope,sans-serif; letter-spacing: -.055em; max-width: 14ch; }
+.tsu-home-feature .eyebrow [lang="ja"] { font: 1.1em Kaisotai,sans-serif; }
+@media (min-width: 641px) and (max-width: 1000px) {
+  .hardware-block .home-projects { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .hardware-case { grid-column: auto; }
+  .hardware-feature { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
+}
+@media (max-width: 640px) {
+  .portfolio-home .masthead {
+    display: grid; gap: 18px; padding-block: clamp(42px, 12vw, 68px);
+  }
+  .portfolio-home .masthead .eyebrow { margin-bottom: 16px; font-size: .7rem; line-height: 1.6; letter-spacing: .065em; }
+  .portfolio-home .home-title { font-size: clamp(3rem, 12.6vw, 4.8rem); line-height: 1; letter-spacing: -.06em; }
+  .portfolio-home .masthead > p { max-width: 30ch; font-size: 1.125rem; line-height: 1.5; }
+  .portfolio-home .hardware-feature {
+    width: 100%; min-height: 0; display: grid;
+    grid-template-areas: "model" "heading" "description";
+    background: transparent; border: 0; border-radius: 0;
+  }
+  .hardware-feature .enclosure-viewer {
+    display: grid; grid-template-areas: "plate" "views" "caption";
+    padding: 18px 0 20px; background: radial-gradient(ellipse at 48% 39%, #f8eeee, #ead5da);
+  }
+  .assembly-plate { grid-area: plate; display: grid; align-items: center; min-height: clamp(212px, 61vw, 325px); border: 0; background: none; }
+  .assembly-plate > div { width: min(100%, 540px); }
+  .hardware-feature .internal-stage img, .hardware-feature .enclosure-stage img, .hardware-feature canvas { width: 100%; max-height: none; }
+  .assembly-views { grid-area: views; justify-self: center; gap: 3px; padding: 3px; margin: 12px 0 0; border: 1px solid #85576638; border-radius: 30px; }
+  .assembly-views label { padding: 10px 16px; min-height: 44px; border: 0; border-radius: inherit; }
+  .assembly-views label:has(:checked) { background: #4c323c; color: #fff9fa; }
+  .hardware-feature .enclosure-viewer figcaption {
+    grid-area: caption; min-height: 0; width: var(--measure); max-width: 420px; margin-inline: auto; justify-content: center;
+  }
+  .enclosure-viewer:has(.assembly-views:not([hidden])) .layout-caption { display: none; }
+  .enclosure-viewer:not(:has(.assembly-views:not([hidden]))) .layout-caption { margin-top: 12px; }
+  .rotation-controls { margin: 12px 0 0; gap: 14px; }
+  .hardware-feature-heading, .hardware-feature .feature-content {
+    width: var(--measure); margin-inline: auto; padding: 0;
+  }
+  .hardware-feature-heading { margin-top: 30px; }
+  .hardware-feature-heading > .eyebrow { margin-bottom: 13px; }
+  .hardware-feature-heading h2 { font-size: clamp(2.3rem, 9.5vw, 3.5rem); max-width: 17ch; line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
+  .hardware-feature-heading > p:last-child { font-size: 1.05rem; line-height: 1.6; margin: 16px 0 20px; max-width: 35ch; }
+  .hardware-feature .button { min-height: 48px; padding-inline: 22px; }
+  .portfolio-home section.block { padding-block: clamp(60px, 14vw, 84px); }
+  .portfolio-home .section-head { display: block; margin: 0 0 30px; padding: 0; border: 0; }
+  .portfolio-home .section-head h2, .experience-section h2 { font-size: clamp(2rem, 7.9vw, 2.85rem); line-height: 1.12; letter-spacing: -.045em; }
+  .hardware-block { border-top: 0; }
+  .hardware-case { grid-column: auto; }
+  .home-projects { display: grid; grid-template-columns: minmax(0,1fr); gap: 46px; }
+  .home-project, .home-project.home-wide { display: block; grid-column: auto; }
+  .home-art, .home-wide .home-art { aspect-ratio: 3 / 2; border-radius: 6px; }
+  .hardware-art { padding: 0; }
+  .mechanism-art img { object-fit: contain; }
+  .casing-art img { object-fit: cover; object-position: 50% 44%; }
+  .home-project-copy { padding: 19px 0 0; }
+  .home-project-copy .eyebrow { font-size: .72rem; line-height: 1.5; letter-spacing: .035em; margin: 0 0 9px; text-transform: none; }
+  .home-project-copy h3 { margin: 0; max-width: 24ch; font-size: clamp(1.5rem, 6.4vw, 2.15rem); line-height: 1.15; letter-spacing: -.035em; text-wrap: pretty; }
+  .home-project-copy > p:last-child { font-size: 1rem; line-height: 1.6; margin: 10px 0 0; max-width: 44ch; }
+  .hardware-case .case-evidence { margin-top: 6px; min-height: 48px; }
+  .experience-section { width: 100%; padding: 46px var(--phone-gutter); gap: 22px; background: #eeece3; border: 0; }
+  .experience-section .eyebrow { margin-bottom: 12px; }
+  .experience-section .experience-role { margin: 10px 0 0; font-size: 1.07rem; }
+  .experience-section p { line-height: 1.65; margin-bottom: 14px; }
+  .experience-section .work-sources { gap: 8px 22px; }
+  .experience-section .work-sources a, .tsu-home-feature .work-sources a { display: inline-flex; align-items: center; min-height: 48px; }
+  .portfolio-home .software-heading { margin-bottom: 24px; }
+  .project-filters { margin-top: 20px; max-width: 100%; flex-wrap: wrap; border-radius: 26px; }
+  .project-filters label { min-height: 46px; padding-inline: clamp(10px, 3.6vw, 18px); }
+  .portfolio-home .tsu-home-feature {
+    display: flex; flex-direction: column-reverse; align-items: stretch;
+    margin: 0 0 46px; padding: 0 0 24px; gap: 24px; border-radius: 6px; overflow: hidden;
+  }
+  .tsu-home-feature > div { padding-inline: 20px; }
+  .tsu-home-feature .eyebrow { margin-bottom: 12px; }
+  .portfolio-home .tsu-home-feature h3 { font-size: clamp(1.6rem, 6.5vw, 2.2rem); line-height: 1.15; max-width: none; letter-spacing: -.035em; }
+  .tsu-home-feature p { line-height: 1.6; margin: 12px 0 14px; }
+  .tsu-home-feature .work-sources { gap: 10px 20px; }
+  .tsu-home-art img { border-radius: 0; }
+  .more-projects {
+    display: block; width: 100%; min-height: 52px; margin-top: 30px; padding: 12px;
+    border: 1px solid var(--line); border-radius: 4px; background: transparent;
+    color: var(--ink); font: 650 1rem/1.4 Manrope, sans-serif; cursor: pointer;
+  }
+}

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A place for island students to find volunteer work and keep a record of what they did.">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>Osakikamijima Student Community · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="creative-projects.css">
+  <script src="creative-workflows.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="osakikamijima">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail">
+    <div class="wrap">
+      <header class="work-intro">
+        <div><p class="eyebrow">KamiLander · KTT Projects</p><h1>A community platform for island students</h1></div>
+        <p>For Osakikamijima students, listings link volunteer applications, participant roles, and event recaps.</p>
+      </header>
+      <figure class="mobile-project-hero">
+        <div class="mobile-project-hero-media"><a href="assets/projects/osakikamijima/activity.webp"><img src="assets/projects/osakikamijima/activity.webp" alt="Fictional volunteer listing with an organizer, remaining places, date and an Apply button" width="860" height="1730" loading="lazy"></a></div>
+        <figcaption>Volunteer opportunity</figcaption>
+      </figure>
+      <nav class="project-jumps" aria-label="On this page">
+        <a href="#screens">Screens</a>
+        <a href="#role-explorer">Role explorer</a>
+        <a href="#engineering">Engineering</a>
+      </nav>
+      <figure class="island-cover">
+        <a href="assets/projects/osakikamijima/workflow-spread.webp"><img src="assets/projects/osakikamijima/workflow-spread.webp" alt="KamiLander screenshots of the event listings, an open volunteer opportunity, and a photo reflection" width="1110" height="712" fetchpriority="high"></a>
+        <figcaption>KamiLander’s volunteer workflow with fictional records.</figcaption>
+      </figure>
+      <section id="screens" class="project-gallery" aria-labelledby="project-gallery-title">
+        <header class="project-gallery-header">
+          <div class="island-brand">
+            <img src="assets/projects/osakikamijima/kamilander-icon.webp" alt="KamiLander application icon" width="680" height="680" loading="lazy">
+            <h2 id="project-gallery-title">KamiLander volunteer screens</h2>
+          </div>
+        </header>
+        <div class="project-gallery-grid">
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/osakikamijima/events.webp"><img src="assets/projects/osakikamijima/events.webp" alt="KamiLander’s Events list with an open shoreline cleanup and a completed observation walk" width="860" height="1730" loading="lazy"></a>
+            <figcaption><strong>Opportunity list</strong><span>Scan dates, capacity, and application status on the same list.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/osakikamijima/activity.webp"><img src="assets/projects/osakikamijima/activity.webp" alt="Shoreline cleanup detail showing the organizer, location, number of places and Apply button" width="860" height="1730" loading="lazy"></a>
+            <figcaption><strong>Opportunity details</strong><span>Open the event to decide whether to take part.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/osakikamijima/attachments.webp"><img src="assets/projects/osakikamijima/attachments.webp" alt="Two photographs in the Attachments section of the shoreline cleanup" width="860" height="1730" loading="lazy"></a>
+            <figcaption><strong>Activity attachments</strong><span>Organizers can attach photos and supporting material.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/osakikamijima/participants.webp"><img src="assets/projects/osakikamijima/participants.webp" alt="The participant list with coordinator and member roles below the event reflection" width="860" height="1730" loading="lazy"></a>
+            <figcaption><strong>Participant list</strong><span>Participation status and role appear beside each name.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/osakikamijima/reflection-detail.webp"><img src="assets/projects/osakikamijima/reflection-detail.webp" alt="A reflection with a written recap and a photograph from the demo walk" width="860" height="1730" loading="lazy"></a>
+            <figcaption><strong>Activity reflection</strong><span>The finished activity keeps its recap and photos.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-tall">
+            <a href="assets/projects/osakikamijima/schedule.webp"><img src="assets/projects/osakikamijima/schedule.webp" alt="Monthly schedule with the completed observation walk marked on November 21" width="860" height="1730" loading="lazy"></a>
+            <figcaption><strong>Activity calendar</strong><span>The personal calendar marks activities by participation status.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="role-explorer" class="creative-workflow" data-activity-roles aria-labelledby="feature-title">
+        <header>
+          <h2 id="feature-title">Volunteer permissions by role</h2>
+          <p>Switch perspectives to see what each person can do on the same activity.</p>
+          <p><a href="https://raw.githubusercontent.com/KTT-Projects/ocs_app/bcfb9820fdb0770e536e2dfb3abd8870f779edb3/server/api/volunteers.php">Volunteer API and permission checks</a></p>
+        </header>
+        <div class="creative-role-control" data-role-control hidden>
+          <label for="activity-role">Perspective</label>
+          <select id="activity-role">
+            <option value="browse">Student browsing</option>
+            <option value="member">Student who applied</option>
+            <option value="coordinator">Coordinator</option>
+            <option value="organizer">Organizer</option>
+          </select>
+        </div>
+        <div class="creative-role-panels" aria-live="polite">
+          <article class="creative-card" data-role="browse"><h3>Student browsing</h3><p><strong>Apply</strong> is available while the opportunity is open and places remain. Before applying, the student can read event details and attachments. The participant list requires a participant record or organizer access.</p></article>
+          <article class="creative-card" data-role="member"><h3>Pending application</h3><p>The detail screen shows <strong>Applied</strong> and offers <strong>Cancel application</strong>. The student’s participant record grants read access to the roster.</p></article>
+          <article class="creative-card" data-role="coordinator"><h3>Coordinator</h3><p>A coordinator can <strong>update participant status</strong> and manage opportunity attachments. The role can handle the roster and materials before the activity takes place.</p></article>
+          <article class="creative-card" data-role="organizer"><h3>Organizer</h3><p>The API treats the organizer as an admin for the activity. They can <strong>assign roles</strong> and <strong>publish a reflection with photos</strong>, along with managing participants and attachments.</p></article>
+        </div>
+      </section>
+      <section id="engineering" class="story-band creative-engineering" aria-labelledby="kamilander-engineering">
+        <h2 id="kamilander-engineering">Volunteer roles and activity records</h2>
+        <div>
+          <p>On the KTT Projects team, I built the volunteer workflow across Flutter, PHP, and SQL, including applications, participant roles, attachments, and reflections.</p>
+          <details>
+            <summary>Participant records and reapplication</summary>
+            <p>The SQL primary key combines opportunity and user. Status tracks the application stage, while a separate role controls what the participant can manage. A returning student updates their cancelled record instead of adding a second one. Before writing, the API checks activity state and counts non-cancelled participants against capacity.</p>
+            <p><a href="https://github.com/KTT-Projects/ocs_app/commit/d894dcf449d2b4ecaa445cf1141b1ef439c52dc7">Opportunity management changes</a></p>
+          </details>
+          <details>
+            <summary>Participant and attachment counts in SQL</summary>
+            <p>The listing query joins participants and attachments. An activity with two participants and three files produces six joined rows. Counting distinct user IDs and attachment IDs keeps the UI at two participants and three attachments, and the capacity calculation uses the same participant count.</p>
+          </details>
+          <details>
+            <summary>Combined event and volunteer listings</summary>
+            <p>When the user chooses both types, Flutter fetches each list in parallel with the same status and sort settings. The merged list sorts upcoming opportunities by date and start time. Opening a listing keeps its type so the detail screen can use the correct event or volunteer actions.</p>
+            <p><a href="https://raw.githubusercontent.com/KTT-Projects/ocs_app/bcfb9820fdb0770e536e2dfb3abd8870f779edb3/app/lib/pages/volunteer_page.dart">Flutter opportunity list</a></p>
+          </details>
+          <details>
+            <summary>Attachment and reflection storage</summary>
+            <p>Attachments belong directly to the opportunity. Reflection images belong to the recap, and the public listing preview only uses approved reflections. Uploads are checked against the role on the server. The PHP handler detects MIME type from the file bytes and limits planning attachments to JPEG, PNG, and PDF.</p>
+            <p><a href="https://github.com/KTT-Projects/ocs_app/commit/299660c022d5688287d5bfd18fadf049024b5417">Attachments and roles</a> · <a href="https://github.com/KTT-Projects/ocs_app/commit/7256b01eb6f119238da74a62ba1f5f23423767e4">Reflections with images</a></p>
+          </details>
+        </div>
+        <figure class="system-diagram">
+          <figcaption><strong>Volunteer workflow architecture</strong><span>The Flutter client reads opportunities and submits applications, role changes, and uploads through PHP.</span></figcaption>
+          <div class="system-flow">
+            <div class="flow-stage">
+              <span class="stage-label">Flutter client</span>
+              <div class="flow-node"><strong>Volunteer screens</strong><small>Listings, applications, participant management, and recaps</small></div>
+            </div>
+            <span class="flow-connector"><span>JSON and file uploads</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">PHP API</span>
+              <div class="flow-node"><strong>VolunteerController</strong><small>Checks capacity, participant permissions, and upload type</small></div>
+            </div>
+            <span class="flow-connector"><span>SQL and upload writes</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">Server storage</span>
+              <div class="flow-node"><strong>MySQL</strong><small>Opportunities, participants, reflection records, and file references</small></div>
+              <div class="flow-node"><strong>Upload directory</strong><small>Attachment files and reflection images</small></div>
+            </div>
+          </div>
+          <p class="flow-detail">The participant key combines opportunity and user IDs. Photo references point to their reflection. <a href="https://raw.githubusercontent.com/KTT-Projects/ocs_app/bcfb9820fdb0770e536e2dfb3abd8870f779edb3/server/api/volunteers.php">Volunteer API</a></p>
+        </figure>
+      </section>
+      <div class="work-sources"><a href="https://github.com/KTT-Projects/ocs_app">Project repository</a></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="mono">Takami Marsh · Product design &amp; prototyping</p>
+      <a href="index.html">Selected work <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

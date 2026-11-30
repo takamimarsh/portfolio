@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected work by Takami Marsh in wearable hardware, education software, community platforms, and machine learning.">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>Portfolio · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="portfolio-home.css">
+  <script src="enclosure-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+</head>
+<body class="portfolio-home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="#hardware">Hardware</a><a href="#experience">Experience</a><a href="#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap masthead" aria-labelledby="home-title">
+      <div>
+        <p class="eyebrow">Computer Engineering · University of Toronto</p>
+        <h1 class="home-title" id="home-title">Takami Marsh<span>.</span></h1>
+      </div>
+      <p>I build wearable hardware and embedded controls.</p>
+    </section>
+
+    <section class="wrap hardware-feature" id="hardware" aria-labelledby="hardware-feature-title">
+      <header class="hardware-feature-heading">
+        <p class="eyebrow">Touch Across Miles · Wearable prototype</p>
+        <h2 id="hardware-feature-title">Remote touch with force feedback</h2>
+        <p>Paired bracelets designed to reproduce a distant press through the wrist pad.</p>
+      </header>
+      <figure class="enclosure-viewer">
+        <fieldset class="assembly-views" hidden>
+          <legend class="sr-only">Assembly view</legend>
+          <label><input type="radio" name="assembly-view" value="inside" checked>Internal layout</label>
+          <label><input type="radio" name="assembly-view" value="shell">Rotate shell</label>
+        </fieldset>
+        <div class="assembly-plate">
+          <div class="internal-stage">
+            <img src="assets/projects/casing/internal-cover.webp" width="960" height="600" alt="Straight-wall CAD with the lid removed, showing the controller, battery, gearmotor, and their wiring." fetchpriority="high">
+          </div>
+          <div class="enclosure-stage" hidden>
+            <img src="assets/projects/casing/turntable-cover.webp" width="720" height="456" alt="Closed enclosure with the slide rail at the short end and the oval finger-sensor membrane on top.">
+            <canvas width="720" height="456" aria-hidden="true" hidden></canvas>
+          </div>
+        </div>
+        <figcaption>
+          <span class="layout-caption">Straight-wall prototype <span aria-hidden="true">/</span> Internal CAD</span>
+          <div class="rotation-controls" hidden>
+            <label for="enclosure-angle">Rotation</label>
+            <input id="enclosure-angle" type="range" min="0" max="23" value="0" aria-valuetext="0 degrees">
+            <output for="enclosure-angle" aria-live="off">0°</output>
+          </div>
+        </figcaption>
+      </figure>
+      <div class="feature-content">
+        <div class="featured-links">
+          <a class="button" href="casing.html">Explore the enclosure</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block hardware-block" id="hardware-studies" aria-labelledby="versions">
+      <header class="section-head"><h2 id="versions">Hardware case studies</h2></header>
+      <div class="home-projects">
+        <article class="hardware-case"><a class="home-project" href="prototype.html">
+          <div class="home-art hardware-art mechanism-art"><img src="assets/projects/prototype/compact-actuator-stack.webp" width="1080" height="740" alt="Compact drive stack showing the eccentric cam, shoe, force sensor, and guided pushrod" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">Embedded C++ · nRF52840</p><h3>Closed-loop haptics for remote touch</h3><p>Firmware samples the two force sensors every 5 ms.</p></div>
+        </a>
+          <a class="case-evidence" href="prototype.html#firmware-control">Control loop <span aria-hidden="true">↗</span></a></article>
+        <article class="hardware-case"><a class="home-project" href="casing.html">
+          <div class="home-art hardware-art casing-art"><img src="assets/b5-photo.webp" width="1104" height="1250" alt="Gold donor-band slide fitted to a green printed rail gauge" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">CadQuery · Printed fit gauges</p><h3>Compact actuator packaging around a donor clasp</h3><p>Moving the motor beside the cell shortened the case by 7.8 mm in CAD.</p></div>
+        </a>
+          <a class="case-evidence" href="casing.html#cad-validation">Fit checks <span aria-hidden="true">↗</span></a></article>
+        <article class="hardware-case"><a class="home-project" href="commercial.html">
+          <div class="home-art hardware-art commercial-art"><img src="assets/projects/commercial/starlight-studio.webp" width="1350" height="1350" alt="Starlight bracelet with an ivory knit band and engraved champagne clasp" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">Electronics packaging · Concept</p><h3>Sensing and custom electronics in a knit bracelet</h3><p>A 22 mm board layout with 2.12 mm of modeled radio-to-clasp clearance.</p></div>
+        </a>
+          <a class="case-evidence" href="commercial.html#board-layout">Board clearances <span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+
+    <section class="wrap experience-section" id="experience" aria-labelledby="experience-title">
+      <div>
+        <p class="eyebrow">Experience · November 2024–present</p>
+        <h2 id="experience-title">Toshizo</h2>
+        <p class="experience-role">Co-founder &amp; Development Lead</p>
+      </div>
+      <div>
+        <p>I led development of a service matching students with older adults and helped build Tsutsuura, our family Q&amp;A app.</p>
+        <p>Our team placed second at IVS × CAMPFIRE TOP GUN and crowdfunded approximately ¥1 million.</p>
+        <div class="work-sources"><a href="tsutsuura.html">Tsutsuura case study</a><a href="https://www.linkedin.com/in/takami-marsh-376a83433/">LinkedIn profile</a></div>
+      </div>
+    </section>
+
+    <section class="wrap block" id="software" aria-labelledby="software-title">
+      <header class="section-head software-heading"><h2 id="software-title">Software &amp; research</h2>
+        <fieldset class="project-filters" hidden>
+          <legend class="sr-only">Filter software and research projects</legend>
+          <label><input name="work-filter" type="radio" value="all" checked>All</label>
+          <label><input name="work-filter" type="radio" value="apps">Apps</label>
+          <label><input name="work-filter" type="radio" value="tools">Tools</label>
+          <label><input name="work-filter" type="radio" value="research">Research</label>
+        </fieldset>
+        <span class="sr-only" aria-live="polite" id="filter-result"></span>
+      </header>
+
+      <article class="tsu-home-feature" data-area="apps">
+        <div>
+          <p class="eyebrow">Tsutsuura <span lang="ja">つつうら</span> · iPhone</p>
+          <h3>A family journal across time zones</h3>
+          <p>Family members share text, voice, and photo replies across time zones.</p>
+          <div class="work-sources"><a class="button" href="tsutsuura.html">Inside the app</a><a class="text-link" href="https://apps.apple.com/jp/app/id6800383132">App Store</a></div>
+        </div>
+        <a href="tsutsuura.html" class="tsu-home-art"><img src="assets/projects/tsutsuura/store-spread.webp" width="1196" height="622" alt="Tsutsuura’s Japanese App Store artwork shows the family feed, reply composer, and shared answers." loading="lazy"></a>
+      </article>
+
+      <div class="home-projects software-projects" id="software-project-list">
+        <a class="home-project home-wide" data-area="tools" href="ooki-grader.html">
+          <div class="home-art ooki-art"><img src="assets/projects/ooki-grader/grading-workspace.webp" width="1580" height="930" alt="Ooki Grader review workspace with scan thumbnails, questions and scoring controls" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">Ooki Grader · C# &amp; React</p><h3>School-hosted grading for scanned exams</h3><p>Revision checks keep overrides and PDF reports tied to the same grading result.</p></div>
+        </a>
+        <a class="home-project home-wide" data-area="apps" href="neuroforge.html">
+          <div class="home-art neuroforge-art">
+            <img src="assets/projects/neuroforge/practice-labs.webp" width="750" height="1334" alt="NeuroForge’s practice screen with suggested mental mathematics work" loading="lazy">
+            <img src="assets/projects/neuroforge/graph-feedback.webp" width="750" height="1334" alt="Feedback for a graph exercise" loading="lazy">
+          </div>
+          <div class="home-project-copy"><p class="eyebrow">NeuroForge · Swift</p><h3>STEM practice with exact scoring and AI tutoring</h3><p>Structured exercises use deterministic grading. Open-ended work can use AI feedback.</p></div>
+        </a>
+        <a class="home-project" data-area="apps" href="osakikamijima.html">
+          <div class="home-art coast-art">
+            <img src="assets/projects/osakikamijima/island-coast.webp" width="1466" height="1100" alt="Island silhouettes across the water at sunset" loading="lazy">
+            <img src="assets/projects/osakikamijima/workflow-spread.webp" width="1110" height="712" alt="The volunteer listings, event details, and reflection screens from the Flutter app" loading="lazy">
+          </div>
+          <div class="home-project-copy"><p class="eyebrow">KamiLander · Flutter &amp; PHP</p><h3>A community platform for island students</h3><p>A shared feed connects students, while volunteer roles govern applications and activity records.</p></div>
+        </a>
+        <a class="home-project" data-area="research" href="wave-networks.html">
+          <div class="home-art waves-art"><img src="assets/projects/wave-networks/encoding-benchmarks.webp" width="1302" height="728" alt="Mean accuracy by output-layer encoding across five benchmark datasets" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">Wave networks · PyTorch</p><h3>Noise-aware training for wave-encoded neural networks</h3><p>At σ = 0.40, noise-aware training raised MNIST phase accuracy by 52.66 points.</p></div>
+        </a>
+        <a class="home-project" data-area="apps" href="zacro-browser.html">
+          <div class="home-art browser-art"><img src="assets/projects/zacro-browser/native-workspace.webp" width="1680" height="1097" alt="Zacro Browser’s sidebar and project spaces beside an open reading page" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">Zacro Browser · AppKit &amp; CEF</p><h3>Project workspaces and isolated browser profiles</h3><p>Project workspaces and inline link previews on macOS.</p></div>
+        </a>
+        <a class="home-project" data-area="tools" href="digidorm.html">
+          <div class="home-art dorm-art"><img src="assets/projects/digidorm/staff-dashboard.webp" width="1550" height="1129" alt="Digidorm’s Aoba Dorm staff dashboard with attendance, requests, and meal counts" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">Digidorm · JavaScript</p><h3>Dorm management with school-specific rules</h3><p>Each school’s approval rules drive attendance records and kitchen meal counts.</p></div>
+        </a>
+        <a class="home-project" data-area="apps" href="keepsake.html">
+          <div class="home-art keepsake-art"><img src="assets/projects/keepsake/notebook-spread.webp" width="1008" height="692" alt="Keepsake’s Add tab, person overview, and commitment editor" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">Keepsake · SwiftUI</p><h3>A private, local-first relationship notebook</h3><p>Private notes stay separate from the fields exported in a shared profile.</p></div>
+        </a>
+        <a class="home-project" data-area="research" href="handwriting.html">
+          <div class="home-art digits-art"><img src="assets/projects/handwriting/writer-digits.webp" width="1400" height="768" alt="A contact sheet of fifty samples from the handwriting project’s digit collection" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">Handwriting recognition · PyTorch</p><h3>Personalized digit recognition from a few examples</h3><p>Eight CNN checkpoints compare augmentation and writer-specific training.</p></div>
+        </a>
+        <a class="home-project home-wide" data-area="tools" href="800m.html">
+          <div class="home-art track-art"><img src="assets/projects/800m/training-calendar.webp" width="1490" height="906" alt="A generated training calendar with separate morning and afternoon workout columns" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">800 m planner · JavaScript</p><h3>Constraint-based 800 m training plans</h3><p>Pace and mileage targets adjust together across training and recovery weeks.</p></div>
+        </a>
+        <a class="home-project home-wide" data-area="tools" href="music-composer.html">
+          <div class="home-art composer-art"><img src="assets/projects/music-composer/enharmonic-keys.webp" width="1400" height="752" alt="An enlarged piano keyboard highlights the shared key for two note spellings returned by the C++ solver" loading="lazy"></div>
+          <div class="home-project-copy"><p class="eyebrow">Traditional Music Composer · C++</p><h3>A rule-based solver for melody and harmony</h3><p>The solver distinguishes pitches that share a piano key but have different spellings.</p></div>
+        </a>
+      </div>
+      <button class="more-projects" type="button" aria-controls="software-project-list" hidden></button>
+    </section>
+
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p class="mono">Takami Marsh · Product design &amp; prototyping</p><a href="#main">Back to top</a></div>
+  </footer>
+</body>
+</html>

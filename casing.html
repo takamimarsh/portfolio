@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A T&M enclosure case study from printed WHOOP 5.0 band-fit gauges through compact packaging and the straight-wall CAD revision.">
+  <meta name="theme-color" content="#eef2f4">
+  <title>Prototype Casing · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="physical-projects.css">
+  <script src="tm-inspect.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+</head>
+<body data-project="casing">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="tm tm-casing">
+<section class="wrap tm-stage tm-hero" aria-labelledby="study-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Touch Across Miles</p>
+    <h1 id="study-title">Compact actuator packaging around a donor clasp</h1>
+    <p>I used printed gauges and CAD checks to retain the fitted WHOOP interface.</p>
+  </div>
+  <figure><a href="assets/projects/casing/shell-render.webp"><img src="assets/projects/casing/shell-render.webp" width="1240" height="850" alt="Bare graphite enclosure CAD showing the slide-on rail and the oval finger membrane on the top surface"></a><figcaption class="image-label">Straight-wall enclosure · Bare-shell CAD</figcaption></figure>
+</section>
+<nav class="wrap tm-section-links" aria-label="Enclosure case study">
+  <a href="#rail">Band fit</a>
+  <a href="#profile">Revisions</a>
+  <a href="#packaging">Internal layout</a>
+  <a href="#cad-validation">Validation</a>
+</nav>
+
+<div class="wrap study">
+  <article class="study-phase" id="rail">
+    <header id="brief"><p class="eyebrow">Physical fit · PLA gauges</p><h2>Donor band fit tests</h2></header>
+    <div class="study-body">
+      <p>I printed ten rail coupons. B5 was the only one that held the donor slider steady under hand pressure.</p>
+      <figure class="bench-photo"><a href="assets/b5-photo.webp"><img src="assets/b5-photo.webp" width="1104" height="1250" alt="Photograph of the actual gold band slider on the green B5 PLA rail coupon" loading="lazy"></a><figcaption>Donor slider seated on the printed B5 coupon.</figcaption></figure>
+      <p id="clasp">A full A5 shell let me close the actual clasp and locate the hinge and latch contacts for the compact case.</p>
+      <details><summary>Rail coupon dimensions</summary><p>A5 and B5 shared a 4.40 mm head. A5’s 3.00 mm projection followed the donor contour more closely but felt tight. The B5 rail projected 2.64 mm.</p></details>
+    </div>
+    <section class="tm-inspector casing-drawings" aria-labelledby="band-contacts" data-tm-viewer>
+      <header class="project-gallery-header">
+        <h3 id="band-contacts">Rail, pivot, and latch geometry</h3>
+      </header>
+      <fieldset hidden>
+        <legend>Band contact</legend>
+        <label class="tm-view-choice"><input type="radio" name="band-contact" value="contact-slide" checked>Slide rail</label>
+        <label class="tm-view-choice"><input type="radio" name="band-contact" value="contact-pivot">Clasp pivot</label>
+        <label class="tm-view-choice"><input type="radio" name="band-contact" value="contact-detent">Latch detent</label>
+      </fieldset>
+      <figure class="project-shot project-shot-wide" id="contact-slide" data-tm-view>
+        <a href="assets/projects/casing/fitted-slide.webp"><img src="assets/projects/casing/fitted-slide.webp" width="1080" height="740" alt="Donor-reference CAD with the gold band slider partway onto the green shell's transverse rail" loading="lazy"></a>
+        <figcaption><strong>Slide the band fitting onto the short end</strong><span>The metal fitting travels sideways across the 23.60 mm rail. The head and throat capture it once it seats.</span></figcaption>
+      </figure>
+      <figure class="project-shot project-shot-wide" id="contact-pivot" data-tm-view>
+        <a href="assets/projects/casing/fitted-pivot.webp"><img src="assets/projects/casing/fitted-pivot.webp" width="1080" height="740" alt="Donor-reference CAD with the open gold metal clasp rotating about the shell's opposite-end pin sockets" loading="lazy"></a>
+        <figcaption><strong>Pivot the metal clasp on its two pins</strong><span>The donor’s Ø1.20 mm pins sit in blind sockets at the opposite end. The clasp swings down over the fabric and the side detents retain the closed arms.</span></figcaption>
+      </figure>
+      <figure class="project-shot project-shot-wide" id="contact-detent" data-tm-view>
+        <a href="assets/projects/casing/case-detent.webp"><img src="assets/projects/casing/case-detent.webp" width="1080" height="740" alt="Close-up CAD of the small rounded side detent beside the slide rail on the bare straight-wall shell" loading="lazy"></a>
+        <figcaption><strong>Retain the arms with two integral catches</strong><span>Each printed detent projects 0.35 mm from its side bearing land, giving 24.70 mm across the two tips. Grooves on the inside of the separate metal clasp engage them.</span></figcaption>
+      </figure>
+    </section>
+  </article>
+
+  <section class="revisions" id="profile" aria-labelledby="revision-title">
+    <header class="revision-intro"><div><p class="eyebrow">Six stock-board assemblies</p><h2 id="revision-title">Enclosure layout revisions</h2></div><p>The band set the width. I rearranged the stock components, then changed the battery footprint to save length.</p></header>
+    <div class="profile-key"><p>Side views at the same scale · Length × thickness at rest · Tick marks every 5 mm</p><ul aria-label="Profile legend"><li class="shell-key">Case</li><li class="cell-key">Battery</li><li class="board-key">Boards</li><li class="motor-key">Motor &amp; cam</li></ul></div>
+    <div class="tm-inspector revision-selector" data-tm-viewer>
+        <fieldset hidden>
+          <legend>Compare a revision with the original stack</legend>
+          <label class="tm-view-choice"><input type="radio" name="enclosure-revision" value="revision-flat">Charger underneath</label>
+          <label class="tm-view-choice"><input type="radio" name="enclosure-revision" value="revision-cross">Controller crosswise</label>
+          <label class="tm-view-choice"><input type="radio" name="enclosure-revision" value="revision-edge">Lower crown</label>
+          <label class="tm-view-choice"><input type="radio" name="enclosure-revision" value="revision-cam">Direct drive</label>
+          <label class="tm-view-choice"><input type="radio" name="enclosure-revision" value="revision-compact" checked>Motor beside cell</label>
+        </fieldset>
+        <ol class="revision-gallery">
+        <li class="revision-baseline"><figure><a href="assets/revision-rigid.webp"><img src="assets/revision-rigid.webp" width="784" height="427" loading="lazy" alt="The controller, pouch, and motor occupy three levels in the original case"></a><figcaption><h3>Original stack</h3><p class="model-size">48.53 × 25.18 mm</p><p>The controller and motor occupied separate levels, with a battery compartment between them.</p></figcaption></figure></li>
+        <li id="revision-flat" data-tm-view><figure><a href="assets/revision-flat.webp"><img src="assets/revision-flat.webp" width="784" height="427" loading="lazy" alt="The motor and driver share the space above the flat pouch"></a><figcaption><h3>Charger underneath</h3><p class="model-size">48.53 × 19.46 mm</p><p>Moving the socket and pad past the pouch cut thickness by 5.72 mm at the same length.</p></figcaption></figure></li>
+        <li id="revision-cross" data-tm-view><figure><a href="assets/revision-cross.webp"><img src="assets/revision-cross.webp" width="784" height="427" loading="lazy" alt="The controller and motor sit at opposite ends above the battery"></a><figcaption><h3>Controller crosswise</h3><p class="model-size">48.53 × 18.64 mm</p><p>A parts mock-up showed the controller could sit crosswise, leaving room for the motor alongside.</p></figcaption></figure></li>
+        <li id="revision-edge" data-tm-view><figure><a href="assets/revision-edge.webp"><img src="assets/revision-edge.webp" width="784" height="427" loading="lazy" alt="The case extends past the controller at the rail end and curves down over the motor"></a><figcaption><h3>Lower crown</h3><p class="model-size">51.33 × 17.24 mm</p><p>An extra 2.80 mm at the rail end put the band interface below the crest in CAD.</p></figcaption></figure></li>
+        <li id="revision-cam" data-tm-view><figure><a href="assets/revision-cam.webp"><img src="assets/revision-cam.webp" width="784" height="427" loading="lazy" alt="The wrist-side surface follows closely beneath the battery and cam"></a><figcaption><h3>Direct drive</h3><p class="model-size">51.33 × 16.50 mm</p><p>Placing the pad under the cam freed the chamber previously needed by the rocker.</p></figcaption></figure></li>
+        <li id="revision-compact" data-tm-view><figure><a href="assets/revision-compact.webp"><img src="assets/revision-compact.webp" width="784" height="427" loading="lazy" alt="Shortened case with the motor and battery at similar heights"></a><figcaption><h3>Motor beside cell</h3><p class="model-size">43.53 × 16.51 mm</p><p>The 140 mAh pouch freed the motor lane and cut length by 7.80 mm at nearly the same thickness.</p></figcaption></figure></li>
+        </ol>
+        <details class="tm-phone-baseline tm-spec-note">
+          <summary>Original stack reference</summary>
+          <figure>
+            <img src="assets/revision-rigid.webp" width="784" height="427" loading="lazy" alt="The controller, pouch, and motor occupy three levels in the original case">
+            <figcaption><strong>48.53 × 25.18 mm</strong><br>The controller and motor occupied separate levels, with a battery compartment between them.</figcaption>
+          </figure>
+        </details>
+    </div>
+    <div class="study-body"><details><summary>CAD profile measurements</summary><p>The envelope was 24.70 mm across the band interface. Side views project selected parts onto one plane, so some silhouettes overlap. Dimensions include the resting membranes and charging face. The removable clasp and band sit outside those dimensions.</p><p>The lower crown kept the 6.20 mm battery allowance.</p></details></div>
+  </section>
+  <article class="study-phase" id="drive">
+    <header><p class="eyebrow">Wrist contact · Design trade-offs</p><h2>Wrist pad contact in CAD</h2></header>
+    <div class="study-body">
+      <p>In CAD, the slim pad stopped 2.87 mm short at full travel. A contoured pad reached the wrist form but brought the case thickness to 24.31 mm.</p>
+      <figure><a href="assets/direct-drive.webp"><img src="assets/direct-drive.webp" alt="CAD comparison of the slim and contoured pads placed against a 40 mm-radius wrist form" loading="lazy" width="1600" height="799"></a><figcaption>Pad contact modeled against a 40 mm-radius wrist form.</figcaption></figure>
+      <details><summary>Crown profile comparison</summary><p>On the same 51.33 mm case, a circular crown reached 18.41 mm thick. A gentler curve over the motor kept the surface continuous at 17.29 mm.</p></details>
+    </div>
+  </article>
+
+  <article class="study-phase" id="packaging">
+    <header><p class="eyebrow">Compact assembly</p><h2>Battery and motor layout</h2></header>
+    <div class="study-body">
+      <p>A narrower 140 mAh pouch freed a lane for the 6 mm motor and let me move the pad inward.</p>
+      <div class="study-pair plan-comparison" role="group" aria-label="Same-scale top views of the geared layouts with the boards hidden">
+        <figure><a href="assets/plan-cam.webp"><img src="assets/plan-cam.webp" width="784" height="427" loading="lazy" alt="From above, the motor overlaps the footprint of the 350 mAh pouch"></a><figcaption><strong>350 mAh</strong><br>Motor above the pouch</figcaption></figure>
+        <figure><a href="assets/plan-compact.webp"><img src="assets/plan-compact.webp" width="784" height="427" loading="lazy" alt="From above, the motor fits in a separate lane alongside the narrower 140 mAh battery"></a><figcaption><strong>140 mAh</strong><br>Motor beside the pouch</figcaption></figure>
+      </div>
+      <div class="study-pair packaging-photos"><figure><a href="assets/layout-photo.webp"><img src="assets/layout-photo.webp" width="1288" height="370" loading="lazy" alt="Physical stock-board layout taped over the original battery"></a><figcaption><strong>Bench mock-up</strong><br>Controller across the case</figcaption></figure><figure><a href="assets/internals.png"><img src="assets/internals.png" width="1600" height="1000" loading="lazy" alt="CAD assembly of the compact pack, boards and motor on the wrist sole"></a><figcaption><strong>Compact CAD</strong><br>Controller on a bridge</figcaption></figure></div>
+      <details><summary>Battery envelope and board mounting</summary><p>The original pouch and motor needed 26.34 mm side by side. The entire case was 24.70 mm wide. The compact CAD reserves 22 × 14.5 × 5.2 mm for the protected 140 mAh pouch. The case supports the controller bridge above the battery. The model removes the XIAO’s USB-C socket and locates the driver over the charge receiver.</p></details>
+      <details id="closure"><summary>Sensor and charger mounting</summary><p>A soft membrane under the knit transfers a finger press to a sensor on a rigid shelf. A second force sensor sits in the load path behind the curved wrist pad. The underside has one magnetic charging receiver. In CAD, a 4.77 mm shoulder positions the receiver so its face meets the local case surface and the magnet projects.</p><a class="text-link" href="assets/wrist.png">View the wrist face ↗</a></details>
+      <details><summary>Sensor crimp clearance</summary><p>A trial model of the upper force sensor’s factory crimp overlapped the roof by about 0.046 mm. Moving the same envelope 0.15 mm toward the wrist gave about 0.10 mm clearance. The measurement to check on the print is the actual crimp shape and wire dress when the shell closes.</p></details>
+    </div>
+  </article>
+
+  <article class="study-phase" id="printing">
+    <header><p class="eyebrow">PETG prints</p><h2>One-piece PETG housing</h2></header>
+    <div class="study-body">
+      <p>I printed the rail, pivot sockets and detents together to hold their alignment. Breakaway fins braced the shell while keeping support off the sliding face.</p>
+      <details><summary>Print plate layout</summary><p>The small guides print flat on a separate plate. The upper shell and wrist sole can then be dry-fitted before bonding in the guides and closing the assembly.</p></details>
+    </div>
+  </article>
+
+  <section class="tm-evidence" id="cad-validation" aria-labelledby="cad-validation-title">
+    <header>
+      <p class="eyebrow">CadQuery fit verification</p>
+      <h2 id="cad-validation-title">Straight-wall enclosure fit checks</h2>
+      <p>The fit script loads the two STEP assemblies, compares the rail inside the slider’s travel envelope, and checks the clasp against both the upper and the wrist sole.</p>
+    </header>
+    <dl class="tm-measures">
+      <div><dt>Clasp angles sampled</dt><dd>11</dd></div>
+      <div><dt>Clasp sweep</dt><dd>0°–115°</dd></div>
+      <div><dt>Nominal bond gap</dt><dd>0.10 mm</dd></div>
+    </dl>
+    <details class="tm-spec-note">
+      <summary>Rail, clasp, and wrist-sole checks</summary>
+      <p>The rail check computes the volume present in only one body inside the working head and throat. The check returned zero to its displayed precision for both zones. At each sampled angle the script checks the change in overlap against the fitted reference, preserving intended latch contact.</p>
+      <p class="tm-code-label"><code>fit_check.py</code> · Sampled clasp overlaps</p>
+      <pre><code>upper_contact, wrist_contact = common(arm, shell), common(arm, sole)
+expected = common(arm, original)
+if abs(upper_contact - expected) &gt; 0.004 or wrist_contact &gt; 0.00002:
+    raise ValueError(f"Clasp interference changed at {angle} degrees")</code></pre>
+      <p>The joint check found zero solid overlap to its displayed precision. It also checks two locating keys, four hard stops and the adhesive channel along both long edges. The volume limits are checks on CAD solids, expressed in mm³.</p>
+    </details>
+    <div class="test-result" id="fit-result">
+      <h3>Physical fit and pending tests</h3>
+      <p>The donor clasp seated on the green A5 print. The straight-wall version still needs a populated closure, loaded force and seam check.</p>
+    </div>
+  </section>
+</div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="mono">Takami Marsh</p>
+      <a href="index.html">Selected work</a>
+    </div>
+  </footer>
+</body>
+</html>

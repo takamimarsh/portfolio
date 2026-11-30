@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A desktop browser for keeping a project’s tabs together while following a link without losing your place.">
+  <meta name="theme-color" content="#dbe5ed">
+  <title>Zacro Browser · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="software-projects.css">
+  <script src="software-workflows.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="zacro-browser">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail"><div class="wrap">
+<header class="work-intro software-intro">
+        <div class="software-intro-copy">
+          <p class="software-project-name">Zacro Browser</p>
+          <h1>Project workspaces and isolated browser profiles</h1>
+        </div>
+        <p>A native Chromium browser with saved tabs and in-place link previews.</p>
+      </header>
+      <section class="software-workflow project-gallery" aria-labelledby="feature-title" data-browser-layouts>
+        <header class="software-workflow-header">
+          <h2 id="feature-title">Browser workspace views</h2>
+          <p>Version 0.11 macOS captures.</p>
+        </header>
+        <fieldset class="workflow-options">
+          <legend>Workspace view</legend>
+          <label><input type="radio" name="reading-layout" value="workspace" checked> Workspace</label>
+          <label><input type="radio" name="reading-layout" value="peek"> Peek</label>
+          <label><input type="radio" name="reading-layout" value="theme"> Space theme</label>
+        </fieldset>
+        <div class="project-gallery-grid">
+          <figure class="project-shot project-shot-wide" data-layout="workspace">
+            <a href="assets/projects/zacro-browser/native-workspace.webp"><img src="assets/projects/zacro-browser/native-workspace.webp" width="1680" height="1097" alt="Zacro Native displaying the Fieldnotes demo in a blue and mint workspace." fetchpriority="high"></a>
+            <figcaption><strong>Workspace</strong><span>The article has the whole reading pane, with its project tabs still visible.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-wide" data-layout="peek" hidden>
+            <a href="assets/projects/zacro-browser/native-peek.webp"><img src="assets/projects/zacro-browser/native-peek.webp" width="1450" height="947" alt="A reference article in a floating Peek above the source page." loading="lazy"></a>
+            <figcaption><strong>Peek</strong><span>Shift-click opens a reference over the source page. Escape closes the preview. The expand control opens the reference as a tab.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-wide" data-layout="theme" hidden>
+            <a href="assets/projects/zacro-browser/space-theme.webp"><img src="assets/projects/zacro-browser/space-theme.webp" width="1450" height="947" alt="Native appearance panel with Space color swatches and a live preview." loading="lazy"></a>
+            <figcaption><strong>Space appearance</strong><span>The theme editor previews color and material choices in the current Space.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="software-decisions" aria-labelledby="decisions-title" id="engineering-details">
+        <h2 id="decisions-title">Native browser architecture</h2>
+        <div class="software-decisions-grid">
+          <div><h3>Spaces and Chromium profiles</h3><p>A Space stores tabs, folders and appearance. Several Spaces can share a Chromium profile, while separate profiles isolate browsing data. A saved pin can outlive its page.</p></div>
+          <div><h3>Preview document lifecycle</h3><p>I moved the macOS shell from Electron to SwiftUI and AppKit, keeping Chromium through CEF. Peek draws a separate page above the source and waits for the prior preview’s close decision before replacing it.</p></div>
+        </div>
+        <figure class="system-diagram">
+          <figcaption><strong>Native browser state and page ownership</strong><span>The Swift macOS implementation uses separate components for saved workspace state and live web pages.</span></figcaption>
+          <div class="system-flow">
+            <div class="flow-stage">
+              <span class="stage-label">macOS interface</span>
+              <div class="flow-node"><strong>SwiftUI and AppKit</strong><small>Sidebar, Space selection and Peek controls</small></div>
+            </div>
+            <span class="flow-connector"><span>Browser actions</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">Native application</span>
+              <div class="flow-node"><strong>Window coordinator</strong><small>Routes tab, Space and document actions</small></div>
+            </div>
+            <span class="flow-connector"><span>State or page updates</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">State and rendering</span>
+              <div class="flow-node"><strong>BrowserStore</strong><small>Spaces, tabs and saved Peek destinations</small></div>
+              <div class="flow-node"><strong>ChromiumEngine</strong><small>Live CEF pages and profile contexts</small></div>
+            </div>
+          </div>
+          <p class="flow-detail">A Space references a Chromium profile. The source tab stores the Peek destination. Chromium runs the live preview in a separate page.</p>
+        </figure>
+        <div class="engineering-notes">
+          <details>
+            <summary>Saved preview state and tab promotion</summary>
+            <div class="engineering-detail"><p>A Peek is stored on its source tab and projected as a document with the ID <code>peek:&lt;tabID&gt;</code>. That lets the sidebar hide and reveal the preview as selection changes. Promotion creates a normal tab while preserving navigation history and the opener relationship.</p></div>
+          </details>
+          <details>
+            <summary>Preview replacement and rollback</summary>
+            <div class="engineering-detail"><p><code>NativePeekOpeningCoordinator</code> snapshots the source window, Space, profile, tab and page identity. It then waits for the existing Chromium document’s close decision. A request generation counter and a second identity check keep an older request from replacing a preview after the user changes context.</p>
+                <p>The saved destination is committed after the close succeeds. A canceled close preserves the existing preview, and a failed commit leaves the original destination recoverable.</p></div>
+          </details>
+          <details>
+            <summary>Peek unit and native tests</summary>
+            <div class="engineering-detail"><p><code>PeekDocumentTests</code> cover promotion with history and opener metadata, rollback of failed mutations, and restoration across restart. The native replacement check also exercises a real-page close veto and rapid successive requests against the same preview.</p>
+                <p><a href="https://raw.githubusercontent.com/Zacro-Technologies/zacro_browser/cf9a87c9b5582b344184cba8c28a424b51bd22ab/macos/Tests/ZacroCoreTests/PeekDocumentTests.swift">Peek document tests</a></p></div>
+          </details>
+        </div>
+        <div class="work-sources"><a href="https://github.com/Zacro-Technologies/zacro_browser">Project repository</a> <a href="https://raw.githubusercontent.com/Zacro-Technologies/zacro_browser/cf9a87c9b5582b344184cba8c28a424b51bd22ab/macos/Sources/ZacroApp/NativePeekOpeningCoordinator.swift">Native Peek coordinator</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="mono">Takami Marsh · Product design &amp; prototyping</p>
+      <a href="index.html">Selected work <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

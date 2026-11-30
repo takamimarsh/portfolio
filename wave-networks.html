@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simulation study of how signal noise changes a neural network’s accuracy.">
+  <meta name="theme-color" content="#f6f2e8">
+  <title>Wave-based neural networks · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="physical-projects.css">
+  <link rel="stylesheet" href="research-projects.css">
+  <script src="research-demos.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="wave-networks">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail">
+    <div class="wrap">
+      <div class="wave-lead">
+        <div class="wave-lead-copy">
+      <header class="work-intro"><div><p class="eyebrow">Wave networks · Computational research</p><h1>Noise-aware training for wave-encoded neural networks</h1></div><p>I simulated noisy output weights across five image datasets to compare amplitude and phase encoding.</p></header>
+        </div>
+        <figure class="project-shot wave-hero-shot">
+  <a href="assets/projects/wave-networks/encoding-benchmarks.webp"><img src="assets/projects/wave-networks/encoding-benchmarks.webp" width="1302" height="728" alt="Horizontal bar chart comparing mean accuracy for digital, amplitude, noise-aware amplitude, phase and noise-aware phase. Phase rises from 61.6 percent to 80.0 percent with noise-aware training."></a>
+  <figcaption><strong>Mean test accuracy</strong><span>Five image datasets, averaged across the recorded noise sweeps.</span></figcaption>
+</figure>
+      </div>
+
+<section class="research-demo" data-demo="noise" aria-labelledby="noise-title" hidden>
+        <header><p class="eyebrow">MNIST · Recorded benchmark</p><h2 id="noise-title">Accuracy by output encoding</h2><p>Choose a noise level to compare five output layers on MNIST. The digital baseline stays unperturbed.</p></header>
+        <label class="demo-field">Noise standard deviation (σ) <select name="noise"><option value="0.0">0.0</option><option value="0.01">0.01</option><option value="0.02">0.02</option><option value="0.05">0.05</option><option value="0.1">0.1</option><option value="0.15">0.15</option><option value="0.2">0.2</option><option value="0.25">0.25</option><option value="0.3">0.3</option><option value="0.4" selected>0.4</option></select></label>
+        <table><caption>Test accuracy</caption><thead><tr><th scope="col">Output layer</th><th scope="col">Accuracy</th></tr></thead><tbody></tbody></table>
+        <script type="application/json">{"digital": {"0.0": 0.976, "0.01": 0.976, "0.02": 0.976, "0.05": 0.976, "0.1": 0.976, "0.15": 0.976, "0.2": 0.976, "0.25": 0.976, "0.3": 0.976, "0.4": 0.976}, "phase": {"0.0": 0.9784, "0.01": 0.9781, "0.02": 0.9787, "0.05": 0.9762, "0.1": 0.967, "0.15": 0.9084, "0.2": 0.7493, "0.25": 0.588, "0.3": 0.442, "0.4": 0.2754}, "phase_noiseaware": {"0.0": 0.9737, "0.01": 0.9734, "0.02": 0.9735, "0.05": 0.973, "0.1": 0.9715, "0.15": 0.9697, "0.2": 0.9652, "0.25": 0.9534, "0.3": 0.9322, "0.4": 0.802}, "amplitude": {"0.0": 0.9744, "0.01": 0.9745, "0.02": 0.9744, "0.05": 0.9749, "0.1": 0.9741, "0.15": 0.9736, "0.2": 0.9731, "0.25": 0.972, "0.3": 0.9719, "0.4": 0.9668}, "amplitude_noiseaware": {"0.0": 0.9725, "0.01": 0.9725, "0.02": 0.9722, "0.05": 0.9723, "0.1": 0.9726, "0.15": 0.9725, "0.2": 0.9717, "0.25": 0.9717, "0.3": 0.9724, "0.4": 0.971}}</script>
+      </section>
+      <details class="research-method" id="method">
+        <summary>MNIST benchmark settings</summary>
+        <div><p>Each model takes 784 pixels through hidden layers of 256 and 128 units. The phase output computes <code>cos(θ + ε)</code>. The amplitude output computes <code>w × (1 + ε)</code>. Both draw Gaussian noise at the output, leaving the hidden layers digital.</p>
+          <p>The saved run used Adam for 40 epochs at a learning rate of 0.005, with seed 42. Noise-aware training sampled seven noise levels up to 0.20. At a test level of 0.40, phase accuracy was 27.54% with ordinary training and 80.20% with noise-aware training.</p></div>
+      </details>
+
+<section class="project-gallery" aria-labelledby="project-gallery-title">
+  <header class="project-gallery-header">
+    <h2 id="project-gallery-title">Benchmark results</h2>
+    <p>The charts were rendered from the original benchmark tables and simulation results. The phase-weight plot illustrates the model used in the project.</p>
+  </header>
+  <div class="project-gallery-grid">
+    <figure class="project-shot project-shot-wide">
+      <a href="assets/projects/wave-networks/dataset-matrix.webp"><img src="assets/projects/wave-networks/dataset-matrix.webp" width="1400" height="784" alt="Heatmap of mean test accuracy for five datasets and five encodings" loading="lazy"></a>
+      <figcaption><strong>Five datasets, five model configurations</strong><span>The ranking depends on the dataset, but ordinary phase encoding has the lowest mean accuracy in each row.</span></figcaption>
+    </figure>
+    <figure class="project-shot">
+      <a href="assets/projects/wave-networks/mnist-noise-sweep.webp"><img src="assets/projects/wave-networks/mnist-noise-sweep.webp" width="1302" height="742" alt="MNIST line chart showing the digital baseline, phase encoding and noise-aware phase encoding at increasing inference noise" loading="lazy"></a>
+      <figcaption><strong>The MNIST noise sweep</strong><span>From the run CSV. One test pass per noise level, with fresh perturbations for each batch.</span></figcaption>
+    </figure>
+    <figure class="project-shot">
+      <a href="assets/projects/wave-networks/phase-training-gain.webp"><img src="assets/projects/wave-networks/phase-training-gain.webp" width="1120" height="742" alt="Dot plot comparing phase and noise-aware phase accuracies by dataset" loading="lazy"></a>
+      <figcaption><strong>Change in phase-model accuracy</strong><span>The five datasets gained between 10.8 and 32.3 percentage points in mean phase-model accuracy.</span></figcaption>
+    </figure>
+    <figure class="project-shot">
+      <a href="assets/projects/wave-networks/phase-weight.webp"><img src="assets/projects/wave-networks/phase-weight.webp" width="1120" height="742" alt="Cosine curves with a 0.40-radian phase offset illustrating the change in decoded output weight" loading="lazy"></a>
+      <figcaption><strong>Phase decoder response</strong><span>The example uses the phase decoder w = cos(θ + ε), with ε set to 0.40 radians.</span></figcaption>
+    </figure>
+    <figure class="project-shot">
+      <a href="assets/projects/wave-networks/wave-toy-error.webp"><img src="assets/projects/wave-networks/wave-toy-error.webp" width="1120" height="742" alt="Semilog chart of mean squared error against signal-to-noise ratio for the project’s toy simulation" loading="lazy"></a>
+      <figcaption><strong>Toy-model error by signal-to-noise ratio</strong><span>Mean squared error fell as the signal-to-noise ratio rose in the separate toy simulation.</span></figcaption>
+    </figure>
+  </div>
+</section>
+      <section class="work-writing">
+        <figure class="system-diagram" aria-labelledby="architecture-title">
+      <figcaption><strong id="architecture-title">Benchmark architecture</strong><span>Each training run selects one output layer. All three layer types see the same hidden-layer architecture.</span></figcaption>
+      <div class="system-flow">
+        <div class="flow-stage"><span class="stage-label">Input</span><div class="flow-node"><strong>Flattened image</strong><small>The MNIST run has 784 normalized input values.</small></div></div>
+        <span class="flow-connector"><span>pixel values</span></span>
+        <div class="flow-stage"><span class="stage-label">Digital hidden layers</span><div class="flow-node"><strong>256 → 128 units</strong><small>Fully connected layers, each followed by ReLU.</small></div></div>
+        <span class="flow-connector"><span>hidden features</span></span>
+        <div class="flow-stage"><span class="stage-label">Output alternatives</span><div class="flow-node"><strong>Digital</strong><small>A learned linear layer supplies the baseline.</small></div><div class="flow-node"><strong>Amplitude</strong><small>Multiply each output weight by a noisy gain.</small></div><div class="flow-node"><strong>Phase</strong><small>Decode each noisy weight angle with a cosine.</small></div></div>
+      </div>
+    </figure>
+    <div><h2>Output-layer noise model</h2><p>I kept the hidden layers digital. In the amplitude model, each output weight is multiplied by a noisy gain. In the phase model, each weight is represented by the cosine of an angle, and noise perturbs that angle before decoding.</p></div>
+        <div><h2>Noise-aware training</h2><p>The noise-aware models sample a noise level on each training pass. Across the five dataset summaries, this raised mean phase-model accuracy by 18.5 percentage points. The recorded sweeps use one training seed and one test pass per noise level.</p>
+        <div class="work-sources"><a href="https://raw.githubusercontent.com/takamimarsh/analog_nn/ad6f4673b2c4ebf0492ee235dd87feab32fc4029/src/run_benchmark.py">Benchmark code</a><a href="https://raw.githubusercontent.com/takamimarsh/analog_nn/ad6f4673b2c4ebf0492ee235dd87feab32fc4029/results/benchmark_digits.csv">MNIST sweep data</a><a href="https://raw.githubusercontent.com/takamimarsh/analog_nn/ad6f4673b2c4ebf0492ee235dd87feab32fc4029/docs/benchmark_report.pdf">Research report</a></div></div></section>
+    </div>
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="mono">Takami Marsh · Product design &amp; prototyping</p>
+      <a href="index.html">Selected work <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Read in document order even when the stages stack on a phone. */
+figure.system-diagram {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 26px 0 30px;
+  padding: clamp(18px, 2.5vw, 32px);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--gallery-radius, 6px);
+}
+.system-diagram > figcaption { display: grid; gap: 5px; padding: 0; border: 0; }
+.system-diagram > figcaption strong { font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.3; }
+.system-diagram > figcaption > span, .system-diagram .flow-detail { max-width: 75ch; font-size: .93rem; line-height: 1.55; }
+.system-flow { display: flex; align-items: stretch; gap: 0; margin-top: 20px; }
+.flow-stage {
+  display: flex; flex: 1 1 0; flex-direction: column; justify-content: center;
+  min-width: 0; padding: 14px; border: 1px solid var(--line);
+  border-top: 3px solid var(--accent); background: color-mix(in srgb,var(--accent) 5%,var(--paper));
+}
+.stage-label { display: block; font: 600 .73rem/1.4 var(--mono); color: var(--ink); opacity: .86; }
+.flow-node { min-width: 0; padding-top: 10px; }
+.flow-node + .flow-node { margin-top: 12px; border-top: 1px solid var(--line); }
+.flow-node strong, .flow-node small { display: block; overflow-wrap: anywhere; }
+.flow-node strong { font-size: 1rem; line-height: 1.35; }
+.flow-node small { margin-top: 4px; font-size: .87rem; line-height: 1.5; }
+.flow-connector {
+  position: relative; flex: 0 1 100px; min-width: 58px; align-self: center;
+  height: 0; border-top: 1.5px solid currentColor; color: var(--ink);
+}
+.flow-connector::after {
+  content: ''; position: absolute; right: 2px; top: -5px; width: 7px; height: 7px;
+  border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg);
+}
+.flow-connector > span {
+  position: absolute; bottom: 6px; left: 3px; right: 3px; text-align: center;
+  font-size: .74rem; line-height: 1.25; overflow-wrap: anywhere;
+}
+.system-diagram p.flow-detail { margin: 16px 0 0; }
+@media (max-width: 850px) {
+  .system-flow { display: grid; grid-template-columns: minmax(0,1fr); }
+  .flow-stage { padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+  .flow-connector {
+    width: 1px; height: 42px; min-width: 0; margin-left: 26px;
+    border-top: 0; border-left: 1.5px solid;
+  }
+  .flow-connector::after { top: auto; bottom: 3px; left: -5px; transform: rotate(135deg); }
+  .flow-connector > span {
+    position: relative; inset: auto; display: block; width: max-content; max-width: 65vw; margin: 12px 0 0 14px; text-align: left;
+  }
+}
+@media (max-width: 640px) {
+  figure.system-diagram { border-inline: 0; border-radius: 0; padding: 22px 0; margin: 24px 0; }
+  .system-flow { margin-top: 18px; }
+  .flow-node + .flow-node { margin-top: 10px; }
+}

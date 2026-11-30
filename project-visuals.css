@@ -1,0 +1,168 @@
+.project-gallery {
+  --gallery-gap: clamp(14px, 2.5vw, 30px);
+  margin-block: clamp(38px, 6vw, 88px);
+  padding-block-start: clamp(24px, 3.5vw, 48px);
+  border-top: 1px solid var(--gallery-line, var(--line));
+  color: var(--gallery-ink, var(--ink));
+}
+
+.project-gallery-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: end;
+  gap: 10px clamp(24px, 7vw, 100px);
+  margin-block-end: clamp(20px, 3vw, 36px);
+}
+
+.project-gallery-header h2 {
+  margin: 0;
+  font-family: var(--gallery-heading, inherit);
+  text-wrap: balance;
+}
+
+.project-gallery-header p {
+  max-width: 50ch;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.project-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--gallery-columns, 2), minmax(0, 1fr));
+  align-items: start;
+  gap: var(--gallery-gap);
+}
+
+.project-shot {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--gallery-line, var(--line));
+  border-radius: var(--gallery-radius, 12px);
+  background: var(--gallery-paper, var(--paper));
+}
+
+.project-shot-wide { grid-column: 1 / -1; }
+
+.project-shot > a {
+  display: block;
+  min-width: 0;
+  background: var(--gallery-matte, var(--gallery-paper, var(--paper)));
+}
+
+.project-shot > a:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: -5px;
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.project-shot-tall img { max-width: var(--gallery-tall-width, 360px); }
+
+.project-shot figcaption {
+  display: grid;
+  gap: .2rem;
+  padding: .85rem clamp(12px, 2vw, 24px) 1rem;
+  border-top: 1px solid var(--gallery-line, var(--line));
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.project-shot figcaption strong { font-size: 1rem; }
+
+@media (max-width: 680px) {
+  .project-gallery-header,
+  .project-gallery-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+figure a[aria-haspopup="dialog"] { cursor: zoom-in; }
+.figure-viewer {
+  width: min(94vw, 1150px);
+  max-width: 100%;
+  max-height: 94vh;
+  max-height: 94dvh;
+  margin: auto;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid #596168;
+  border-radius: 12px;
+  background: #14181b;
+  color: #f7f7f4;
+}
+.figure-viewer::backdrop { background: #101316df; }
+.figure-viewer button, .viewer-actions a {
+  min-height: 40px; padding: 7px 14px;
+  border: 1px solid #77818a; border-radius: 5px;
+  background: #242a30; color: inherit; font: inherit; font-size: .9rem;
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer;
+}
+.figure-viewer button:disabled { opacity: .45; cursor: default; }
+.figure-viewer :focus-visible { outline: 3px solid #a6d8ec; outline-offset: 2px; }
+.viewer-bar, .viewer-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.viewer-count { font-size: .87rem; }
+.viewer-stage { margin-block: .6rem; background: #374047; }
+.viewer-stage img { width: 100%; height: min(58vh, 700px); object-fit: contain; }
+.viewer-caption { white-space: pre-line; font-size: .95rem; line-height: 1.4; margin: .75rem 0; }
+@media (max-width: 600px) {
+  .viewer-stage img { height: min(50vh, 480px); }
+  .figure-viewer button, .viewer-actions a { padding: 6px 9px; }
+}
+
+.gallery-pager { display: none; }
+.viewer-tools { display: flex; gap: 6px; }
+.viewer-stage { overflow: auto; overscroll-behavior: contain; }
+.viewer-stage.zoomed img { max-width: none; height: auto; object-fit: initial; }
+.viewer-stage.zoomed { height: min(58vh,700px); }
+@media screen and (max-width: 680px) {
+  .gallery-pager {
+    display: flex; align-items: center; gap: 5px; margin-block: 0 .6rem;
+    color: var(--gallery-ink,var(--ink));
+  }
+  .gallery-position { margin-right: auto; font: .78rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+  .gallery-pager button {
+    min-width: 44px; height: 44px; border: 1px solid var(--gallery-line,var(--line)); border-radius: 50%;
+    background: var(--gallery-paper,var(--paper)); color: inherit; font: 1.1rem/1 system-ui; cursor: pointer;
+  }
+  .gallery-pager button:disabled { opacity: .45; }
+  .project-gallery .project-gallery-grid.phone-gallery {
+    display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain; scrollbar-width: thin;
+  }
+  .project-gallery .phone-gallery > figure { flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
+  .project-gallery .phone-gallery > figure > a {
+    display: grid; align-items: center; height: clamp(180px,60vw,300px);
+  }
+  .project-gallery .phone-gallery > figure > a > img {
+    height: 100%; width: 100%; min-height: 0; max-width: 100%; object-fit: contain; padding: 0;
+  }
+  .phone-gallery .project-shot figcaption { padding: 10px 12px 12px; }
+  .project-gallery-header { margin-bottom: 10px; }
+  .figure-viewer { width: min(100% - 12px,620px); padding: 10px; border-radius: 9px; }
+  .figure-viewer button, .viewer-actions a { min-height: 44px; }
+  .viewer-stage, .viewer-stage.zoomed { height: min(52dvh,520px); }
+  .viewer-stage img { height: 100%; }
+  .viewer-stage.zoomed img { height: auto; }
+  .viewer-caption { max-height: 15dvh; overflow-y: auto; }
+}
+
+@media screen and (max-width: 640px) {
+  .project-gallery { margin-block: 60px; padding-top: 32px; }
+  .project-gallery-header { align-items: start; gap: 14px; margin-bottom: 20px; }
+  .project-gallery-header h2 { line-height: 1.13; }
+  .project-gallery-header p { line-height: 1.65; }
+  .gallery-pager { margin: 0 0 16px; gap: 10px; }
+  .gallery-pager button { min-width: 48px; height: 48px; }
+  .project-gallery .phone-gallery > figure > a { height: clamp(180px, 65vw, 336px); }
+  .project-gallery .phone-gallery > .project-shot-tall > a { height: clamp(330px, 69svh, 560px); }
+  .phone-gallery .project-shot figcaption { gap: 6px; padding: 16px; font-size: .96rem; line-height: 1.55; }
+  .figure-viewer { width: min(100% - 16px, 620px); padding: 14px; }
+  .viewer-stage, .viewer-stage.zoomed { height: min(54dvh, 560px); }
+  .viewer-caption { margin-block: 14px; }
+}

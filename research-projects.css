@@ -1,0 +1,235 @@
+[data-project="handwriting"] {
+  --ink: #e2eee3;
+  --paper: #111913;
+  --muted: #b8c9bb;
+  --line: #435349;
+  --accent: #c2f763;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+  --study-ink: #bdea77;
+  --study-paper: #27352a;
+  --gallery-paper: #1a251c;
+  --gallery-radius: 3px;
+  --gallery-heading: var(--mono);
+}
+
+[data-project="handwriting"] .work-intro {
+  grid-template-columns: 1.4fr .6fr;
+  gap: clamp(18px, 4vw, 60px);
+  border-color: var(--accent);
+  color: var(--ink);
+  margin-bottom: clamp(20px, 4vw, 60px);
+}
+
+[data-project="handwriting"] .work-intro h1 {
+  font-family: var(--mono);
+  font-size: clamp(42px, 6.25vw, 92px);
+  letter-spacing: -.09em;
+}
+
+[data-project="handwriting"] .experiment-summary p {
+  margin: 0 0 16px;
+  font-size: clamp(17px, 1.5vw, 22px);
+}
+
+[data-project="handwriting"] .project-tags { margin-bottom: 0; }
+[data-project="handwriting"] .lab-hero { border-color: var(--accent); }
+[data-project="handwriting"] .paper-results > a { background: #fff; }
+[data-project="handwriting"] .paper-results img { max-width: 990px; }
+[data-project="handwriting"] .study-copy p { color: var(--ink); }
+[data-project="handwriting"] .study-controls { background: #171f18; }
+[data-project="handwriting"] .study-controls button { color: #111913; }
+[data-project="handwriting"] .system-story figure img { border-radius: 3px; }
+[data-project="handwriting"] :focus-visible { outline-color: var(--accent); }
+
+[data-project="music-composer"] {
+  --ink: #392031;
+  --paper: #f7efe1;
+  --muted: #654c55;
+  --accent: #793750;
+  --line: #cdb2a9;
+  --study-ink: #793750;
+  --study-paper: #ead8d2;
+  --gallery-paper: #fff7ec;
+  --gallery-radius: 2px;
+  --score-serif: "Bodoni Moda", Georgia, serif;
+  --gallery-heading: var(--score-serif);
+}
+
+[data-project="music-composer"] :is(h1, h2, h3) { font-family: var(--score-serif); }
+
+[data-project="music-composer"] .score-cover {
+  display: block;
+  text-align: center;
+  padding: clamp(24px, 4vw, 56px) 15px;
+  border-block: 5px double var(--line);
+}
+
+.score-cover h1 {
+  max-width: 12ch;
+  margin-inline: auto;
+  font-size: clamp(42px, 7vw, 101px);
+  line-height: .93;
+}
+
+.score-cover > .eyebrow { font-size: .75rem; }
+
+.score-cover > p:not(.eyebrow) {
+  margin: 24px auto 0;
+  max-width: 35ch;
+}
+
+.score-cover .project-tags { justify-content: center; margin: 20px 0 0; }
+.score-hero { margin-top: clamp(18px, 4vw, 48px); }
+.score-listening {
+  display: grid;
+  gap: clamp(16px, 3vw, 34px);
+  padding: clamp(20px, 4vw, 42px);
+  margin-block: clamp(38px, 6vw, 80px);
+  color: #fff3e6;
+  background: #2c1b27;
+}
+.score-listening h2 { max-width: 22ch; }
+.score-listening p { max-width: 64ch; }
+.score-listening audio { width: min(100%, 420px); }
+
+[data-project="music-composer"] .score-listening .project-shot {
+  --gallery-line: #956a80;
+  --gallery-paper: #392031;
+}
+
+@media (max-width: 680px) {
+  [data-project="handwriting"] .work-intro { grid-template-columns: 1fr; }
+  .score-cover .project-tags { display: flex; }
+}
+
+.research-demo {
+  margin-block: clamp(30px, 6vw, 80px);
+  padding: clamp(18px, 4vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: var(--gallery-radius, 5px);
+  background: var(--gallery-paper, var(--paper));
+  color: var(--ink);
+}
+.research-demo header { max-width: 70ch; }
+.research-demo h2 { font-size: clamp(1.7rem, 4vw, 3.25rem); }
+.research-demo .eyebrow { margin-bottom: .7rem; }
+.demo-fields, .sample-results { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.demo-field { display: grid; width: fit-content; gap: 4px; font-weight: 650; font-size: .95rem; }
+.demo-field select { min-height: 42px; color: inherit; background: var(--paper); border: 1px solid var(--muted); padding: .45rem .85rem; border-radius: 4px; font: inherit; }
+.research-demo table { width: 100%; max-width: 840px; border-collapse: collapse; margin: 1.3rem 0 0; font-variant-numeric: tabular-nums; }
+.research-demo th, .research-demo td { padding: .65rem .5rem; text-align: left; border-bottom: 1px solid var(--line); }
+.research-demo th { font-weight: 600; }
+.research-demo caption { text-align: left; font-weight: 650; padding-block: .5rem; }
+.sample-results figure { margin-top: 1.3rem; }
+.sample-results figcaption { font: .85rem/1.5 var(--mono); margin-top: .45rem; }
+.digit-input { image-rendering: pixelated; background: black; width: clamp(112px, 16vw, 196px); height: auto; }
+.sample-results table { flex: 1 1 350px; }
+.reading-error td { color: #ffc4ae; }
+[data-demo="noise"] td { width: 42%; }
+.accuracy-bar { display: block; height: 5px; background: #a64927; margin-top: 4px; }
+@media (max-width: 480px) {
+  .research-demo th, .research-demo td { padding: .5rem .25rem; font-size: .9rem; }
+}
+
+.research-demo { margin-bottom: 0; }
+.research-method {
+  padding: 0 clamp(12px,2vw,20px); border: 1px solid var(--line);
+  margin-top: 8px; color: var(--ink);
+}
+.research-method summary { cursor: pointer; padding: .85rem 0; font-weight: 650; line-height: 1.4; }
+.research-method > div { max-width: 76ch; }
+.research-method p { margin: 0 0 .9rem; }
+.digit-picker { padding: 0; border: none; margin: 1rem 0; }
+.digit-picker legend { padding: 0; margin-bottom: 6px; font-weight: 650; }
+.digit-picker > div { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 4px; max-width: 650px; }
+.digit-picker label { display: grid; justify-items: center; cursor: pointer; border: 1px solid var(--line); padding: 5px 1px 2px; font: .75rem/1.2 var(--mono); }
+.digit-picker label:has(:checked) { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.digit-picker label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+.digit-picker input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.digit-picker img { width: 28px; height: 28px; image-rendering: pixelated; }
+@media (max-width: 680px) {
+  .research-demo { padding: 16px 0; border-inline: 0; border-radius: 0; background: transparent; }
+  .research-demo header > p:last-child { line-height: 1.45; margin-block: 8px 14px; }
+  .research-demo h2 { margin: 0; text-wrap: pretty; }
+  .research-demo .demo-field { width: 100%; }
+  .demo-field select { font-size: 16px; min-height: 44px; }
+  .demo-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; align-items: end; }
+  .digit-picker > div { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .digit-picker label { min-height: 48px; }
+  .sample-results { display: grid; grid-template-columns: minmax(70px,.7fr) minmax(0,1.9fr); gap: 12px; align-items: start; }
+  .sample-results figure, .sample-results table { margin-top: 4px; }
+  .sample-results .digit-input { width: 100%; max-width: 128px; }
+  .sample-results figcaption { font-size: .7rem; }
+  .sample-results td { white-space: nowrap; }
+  .sample-results th,.sample-results td { font-size: .83rem; }
+  [data-project="handwriting"] .work-intro { gap: 6px; margin-bottom: 16px; }
+  [data-project="handwriting"] .work-intro h1 { font-size: clamp(1.95rem,8.2vw,3rem); letter-spacing: -.065em; line-height: 1.04; }
+  [data-project="handwriting"] .experiment-summary p { margin: 5px 0; }
+  [data-project="music-composer"] .score-cover { padding: 18px 4px; }
+  .score-cover h1 { max-width: 16ch; }
+  .score-cover > p:not(.eyebrow) { margin-top: 10px; }
+  .score-cover .eyebrow,.wave-lead .eyebrow { margin-bottom: 10px; }
+  .wave-lead .work-intro > p { margin-top: 12px; }
+  [data-project="wave-networks"] .wave-lead .work-intro h1 { max-width: 18ch; }
+}
+
+@media (max-width: 640px) {
+  :is([data-project="handwriting"],[data-project="music-composer"],[data-project="wave-networks"]) main.work-detail { padding-top: 0; }
+  [data-project="handwriting"] .work-intro, [data-project="music-composer"] .score-cover {
+    padding: 46px 0 32px; border: 0; margin: 0; text-align: left;
+  }
+  [data-project="handwriting"] .work-intro { gap: 16px; }
+  [data-project="handwriting"] .work-intro h1 {
+    font-size: clamp(2.1rem,8.7vw,3.2rem); line-height: 1.1; letter-spacing: -.065em; text-wrap: pretty;
+  }
+  [data-project="handwriting"] .experiment-summary p { margin: 0; line-height: 1.6; max-width: 38ch; }
+  .score-cover > .eyebrow, .work-intro .eyebrow { margin: 0 0 16px; }
+  [data-project="music-composer"] .score-cover h1 { max-width: 18ch; margin: 0; font-size: clamp(2.5rem,10vw,3.8rem); line-height: 1.04; text-wrap: pretty; }
+  .score-cover > p:not(.eyebrow) { margin: 18px 0 0; line-height: 1.6; }
+  .score-hero { margin: 0; }
+  .score-hero, .lab-hero { border-width: 0; }
+  .score-hero figcaption, .lab-hero figcaption { padding: 19px 0 0; border: 0; background: var(--paper); gap: 4px; }
+  [data-project="wave-networks"] .wave-lead {
+    grid-template-columns: minmax(0,1fr); gap: 28px; margin-inline: calc(-1 * var(--phone-gutter));
+    padding: 42px var(--phone-gutter) 32px; border: 0;
+  }
+  [data-project="wave-networks"] .wave-lead .work-intro h1 { font-size: clamp(2.3rem,9vw,3.5rem); line-height: 1.05; }
+  .wave-lead .work-intro > p { margin-top: 16px; line-height: 1.55; }
+  .research-demo { padding: 0; margin-top: 56px; border: 0; }
+  .research-demo h2, .system-story h2, .work-writing h2 { font-size: clamp(1.75rem,7vw,2.5rem); line-height: 1.15; text-wrap: pretty; }
+  .research-demo header > p:last-child { margin: 14px 0 26px; line-height: 1.65; }
+  .research-demo .eyebrow { margin: 0 0 12px; }
+  .demo-fields { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .demo-field { gap: 8px; }
+  .demo-field select { min-height: 50px; width: 100%; }
+  .research-demo table { margin-top: 24px; }
+  .research-demo table caption { padding-block: 10px; }
+  .research-demo th, .research-demo td { padding-block: 12px; font-size: .96rem; line-height: 1.4; }
+  .research-demo td:last-child { padding-right: 0; }
+  .digit-picker { margin: 0 0 24px; }
+  .digit-picker legend { margin-bottom: 12px; }
+  .digit-picker > div { grid-template-columns: repeat(3,minmax(0,1fr)); max-width: none; gap: 10px; }
+  .digit-picker label { min-height: 52px; place-content: center; padding: 8px; font-size: .94rem; }
+  .digit-picker label img { display: none; }
+  .sample-results { display: block; }
+  .sample-results figure { display: flex; align-items: center; gap: 18px; margin: 0; }
+  .sample-results .digit-input { width: 98px; }
+  .sample-results figcaption { max-width: 12ch; margin: 0; font-size: .82rem; }
+  .checkpoint-context { margin-block: 22px 0; line-height: 1.65; }
+  .research-method { margin-top: 24px; padding-inline: 0; border-inline: 0; }
+  .research-method summary { padding: 18px 0; }
+  .research-method > div { line-height: 1.65; padding-bottom: 8px; }
+  .score-listening { margin: 60px calc(-1 * var(--phone-gutter)); padding: 36px var(--phone-gutter); gap: 24px; }
+  .system-story, .work-writing { margin-block: 60px; }
+  .system-story .work-sources, .work-writing .work-sources { gap: 0 20px; }
+  .system-story .work-sources a, .work-writing .work-sources a { display: inline-flex; align-items: center; min-height: 48px; }
+}
+
+.additional-digits { margin-top: .5rem; }
+.additional-digits summary { width: fit-content; cursor: pointer; padding: .65rem 0; }
+.additional-digits > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); max-width: 455px; gap: 6px; margin-block: .25rem .75rem; }
+@media (max-width: 640px) {
+  .additional-digits { margin-top: 10px; }
+  .additional-digits summary { min-height: 48px; }
+  .additional-digits > div { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+}

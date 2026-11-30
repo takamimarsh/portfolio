@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The proposed Touch Across Miles product design, from Starlight and Blue finish concepts to its compact circuit-board placement study.">
+  <meta name="theme-color" content="#fcf8f4">
+  <title>T&amp;M Commercial Concept · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="physical-projects.css">
+  <script src="tm-inspect.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+</head>
+<body data-project="commercial">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="tm tm-commercial">
+    <section class="wrap tm-stage tm-hero" aria-labelledby="commercial-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Touch Across Miles · Product concept</p>
+        <h1 id="commercial-title">Sensing and custom electronics in a knit bracelet</h1>
+        <p>A proposed board combines the controller, motor driver, and charger beneath the band.</p>
+        <a class="button" href="#finishes">Compare the finishes</a>
+      </div>
+      <figure>
+        <div class="finish-hero-models">
+          <img src="assets/projects/commercial/starlight-studio.webp" width="1350" height="1350" alt="Starlight concept with an ivory knit band and polished champagne clasp">
+          <img src="assets/projects/commercial/blue-studio.webp" width="1350" height="1350" alt="Blue concept with a navy knit band and polished silver clasp">
+        </div>
+        <figcaption class="image-label"><span class="tm-desktop-caption">Starlight and Blue concept renders</span><span class="tm-phone-caption">Starlight concept render</span></figcaption>
+      </figure>
+    </section>
+
+    <nav class="wrap tm-section-links" aria-label="Bracelet concept sections">
+      <a href="#finishes">Finishes</a>
+      <a href="#commercial-app">Pairing</a>
+      <a href="#board-layout">Board</a>
+    </nav>
+
+    <section class="wrap project-gallery tm-inspector" aria-labelledby="finishes" data-tm-viewer>
+      <header class="project-gallery-header">
+        <h2 id="finishes">Starlight and Blue finishes</h2>
+      </header>
+      <fieldset hidden>
+        <legend>Finish</legend>
+        <label class="tm-view-choice"><input type="radio" name="bracelet-finish" value="finish-starlight" checked>Starlight</label>
+        <label class="tm-view-choice"><input type="radio" name="bracelet-finish" value="finish-blue">Blue</label>
+      </fieldset>
+      <div class="finish-display" id="finish-starlight" data-tm-view>
+        <figure class="project-shot warm-finish">
+          <a href="assets/projects/commercial/starlight-studio.webp"><img src="assets/projects/commercial/starlight-studio.webp" width="1350" height="1350" alt="Complete render of the Starlight bracelet concept" loading="lazy"></a>
+          <figcaption><strong>Starlight</strong><span>Ivory knit and champagne metal.</span></figcaption>
+        </figure>
+        <figure class="project-shot warm-finish">
+          <a href="assets/projects/commercial/starlight-detail.webp"><img src="assets/projects/commercial/starlight-detail.webp" width="835" height="735" alt="Starlight knit surface and the engraved champagne clasp face" loading="lazy"></a>
+          <figcaption><strong>Starlight clasp detail</strong><span>The bright weave continues across the top of the band.</span></figcaption>
+        </figure>
+      </div>
+      <div class="finish-display" id="finish-blue" data-tm-view>
+        <figure class="project-shot cool-finish">
+          <a href="assets/projects/commercial/blue-studio.webp"><img src="assets/projects/commercial/blue-studio.webp" width="1350" height="1350" alt="Complete render of the Blue bracelet concept" loading="lazy"></a>
+          <figcaption><strong>Blue</strong><span>Navy knit and polished silver.</span></figcaption>
+        </figure>
+        <figure class="project-shot cool-finish">
+          <a href="assets/projects/commercial/blue-detail.webp"><img src="assets/projects/commercial/blue-detail.webp" width="835" height="735" alt="Blue knit surface and the engraved silver clasp face" loading="lazy"></a>
+          <figcaption><strong>Blue clasp detail</strong><span>The same weave and engraving in a higher-contrast finish.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap block split proto-layout" aria-labelledby="commercial-app">
+      <div class="prose">
+        <p class="eyebrow">iOS pairing</p>
+        <h2 id="commercial-app">Bluetooth discovery and pairing</h2>
+        <p>The Bluetooth name carries the finish. The iOS discovery screen uses it to render the right material and keep the pose consistent as the selected model opens.</p>
+      </div>
+      <p class="tm-phone-pairing-help">Swipe to see each pairing screen.</p>
+      <div class="tm-pairing-gallery" role="group" aria-label="iOS simulator pairing sequence" tabindex="0">
+        <figure><a href="assets/projects/commercial/pairing-preview.webp"><img src="assets/projects/commercial/pairing-preview.webp" width="363" height="723" alt="Pairing welcome screen with a Starlight bracelet render" loading="lazy"></a><figcaption>Preview</figcaption></figure>
+        <figure><a href="assets/projects/commercial/pairing-discover.webp"><img src="assets/projects/commercial/pairing-discover.webp" width="363" height="723" alt="Pink device discovery screen with available bracelet choices" loading="lazy"></a><figcaption>Discover</figcaption></figure>
+        <figure><a href="assets/projects/commercial/pairing-connected.webp"><img src="assets/projects/commercial/pairing-connected.webp" width="363" height="723" alt="Connected screen with the selected Blue bracelet" loading="lazy"></a><figcaption>Connected</figcaption></figure>
+      </div>
+      <details class="tm-spec-note">
+        <summary>Pressure notification during pairing</summary>
+        <p>The firmware advertises the finish in the scan-response name. Core Bluetooth receives pressure notifications after the link is encrypted. The app marks the bracelet connected after decoding its first valid pressure frame.</p>
+        <p>The screens above are simulator captures using the demo bracelet flow.</p>
+      </details>
+    </section>
+
+    <section class="wrap block split proto-layout" id="board-layout" aria-labelledby="smaller">
+      <div class="prose">
+        <p class="eyebrow">Custom board · Mechanical placement</p>
+        <h2 id="smaller">Custom PCB layout</h2>
+        <p>I laid out a single board to replace both stock modules, with the radio, motor driver and charger facing the lid. KiCad defines the component placement and antenna keep-out. Routing remains open.</p>
+      </div>
+      <figure class="project-shot">
+        <a href="assets/projects/commercial/board-layout.webp"><img src="assets/projects/commercial/board-layout.webp" width="1536" height="768" alt="Proposed custom PCB shown installed above the battery with its component placement diagram beside it" loading="lazy"></a>
+        <figcaption><strong>Component placement and clearances</strong><span>The CAD model and KiCad placement study share a board outline and mounting points.</span></figcaption>
+      </figure>
+      <dl class="tm-measures">
+        <div><dt>Board outline</dt><dd>22 × 12.56 mm</dd></div>
+        <div><dt>Pouch to board</dt><dd>0.53 mm</dd></div>
+        <div><dt>Radio to donor metal</dt><dd>2.12 mm</dd></div>
+      </dl>
+      <details class="tm-spec-note">
+        <summary>PCB clearance, power, and RF constraints</summary>
+        <p>The 0.60 mm board locates on a pin and slot and is captured by the lid. The modeled charger has 0.222 mm to the lid. The package model checks the insertion path and motor clearance with the board parts in place.</p>
+        <p>The ISP1807-LR module faces an 18.00 × 4.53 mm copper keep-out along the outside edge. Its supply needs regulation from the charger’s system rail. The nearby donor clasp makes closed-clasp RF performance a physical test. The KiCad study still needs a schematic, routed copper and electrical verification.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p class="mono">Takami Marsh</p><a href="index.html">Selected work</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A private relationship notebook for remembering the detail that matters the next time you see someone.">
+  <meta name="theme-color" content="#fcfaf5">
+  <title>Keepsake · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="creative-projects.css">
+  <script src="creative-workflows.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="keepsake">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail"><div class="wrap">
+<header class="work-intro">
+  <div class="keepsake-intro">
+    <img src="assets/keepsake-icon.webp" alt="" width="390" height="390">
+    <div><p class="eyebrow">Keepsake</p><h1>A private, local-first relationship notebook</h1></div>
+  </div>
+  <p>Local storage on iPhone and Mac, with optional iCloud sync and versioned profile sharing.</p>
+</header>
+<figure class="mobile-project-hero">
+  <div class="mobile-project-hero-media"><a href="assets/projects/keepsake/person.webp"><img src="assets/projects/keepsake/person.webp" alt="A fictional person’s Keepsake record with capture controls, context, and timeline" width="736" height="1600" loading="lazy"></a></div>
+  <figcaption>Person overview</figcaption>
+</figure>
+<nav class="project-jumps" aria-label="On this page">
+  <a href="#screens">Screens</a>
+  <a href="#sharing-demo">Sharing demo</a>
+  <a href="#engineering">Engineering</a>
+</nav>
+<figure class="project-shot keepsake-cover">
+  <a href="assets/projects/keepsake/notebook-spread.webp"><img src="assets/projects/keepsake/notebook-spread.webp" alt="Three iPhone screens showing the Add tab, a person overview, and the commitment editor" width="1008" height="692" fetchpriority="high"></a>
+  <figcaption><strong>Capture, person overview, and commitment editor</strong></figcaption>
+</figure>
+<section id="screens" class="project-gallery" aria-labelledby="project-gallery-title">
+  <header class="project-gallery-header">
+    <h2 id="project-gallery-title">Keepsake iPhone screens</h2>
+    <p>The SwiftUI app on iPhone, captured with a fresh local notebook and fictional entries.</p>
+  </header>
+  <div class="project-gallery-grid">
+    <figure class="project-shot project-shot-tall">
+      <a href="assets/projects/keepsake/capture.webp"><img src="assets/projects/keepsake/capture.webp" alt="Keepsake’s Add tab with Capture a Moment above the manual actions for people, notes and reminders" width="736" height="1600" loading="lazy"></a>
+      <figcaption><strong>Capture options</strong><span>Start with a note or add a structured record by hand.</span></figcaption>
+    </figure>
+    <figure class="project-shot project-shot-tall">
+      <a href="assets/projects/keepsake/person.webp"><img src="assets/projects/keepsake/person.webp" alt="Person overview for Alex UI Example with context tags, At a Glance and Timeline cards" width="736" height="1600" loading="lazy"></a>
+      <figcaption><strong>Person overview</strong><span>See their context and timeline together.</span></figcaption>
+    </figure>
+    <figure class="project-shot project-shot-tall">
+      <a href="assets/projects/keepsake/commitment-editor.webp"><img src="assets/projects/keepsake/commitment-editor.webp" alt="New Commitment form with fields for the person, promise, owner, and due date" width="736" height="1600" loading="lazy"></a>
+      <figcaption><strong>Commitment editor</strong><span>Keep a next step attached to the person it concerns.</span></figcaption>
+    </figure>
+    <figure class="project-shot project-shot-tall">
+      <a href="assets/projects/keepsake/add-person.webp"><img src="assets/projects/keepsake/add-person.webp" alt="New Person form with the fictional name Alex UI Example and optional name details" width="736" height="1600" loading="lazy"></a>
+      <figcaption><strong>New person form</strong><span>Add the details you know and fill in the rest later.</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section id="sharing-demo" class="creative-workflow" aria-labelledby="feature-title">
+  <header>
+    <h2 id="feature-title">Profile sharing preview</h2>
+    <p>Select example fields and review what the recipient would see.</p>
+    <p><a href="https://raw.githubusercontent.com/Zacro-Technologies/Private_Relationship_Notebook/3c2c9608b98a5b6bc615fc4a21033d35977189c3/Sources/RelationshipNotebookApp/ProfileSnapshotStudioView.swift">Profile Sharing implementation</a></p>
+  </header>
+  <div class="creative-workflow-grid" data-profile-preview hidden>
+    <div class="creative-card profile-selection">
+      <fieldset>
+        <legend>Example self-profile</legend>
+        <label><input type="checkbox" checked data-field="Preferred name" value="Morgan"> Preferred name · Morgan</label>
+        <label><input type="checkbox" data-field="Current role" value="Studio volunteer"> Current role · Studio volunteer</label>
+        <label><input type="checkbox" data-field="Time zone" value="America/Toronto"> Time zone · Toronto</label>
+      </fieldset>
+      <button type="button">Review selected fields</button>
+    </div>
+    <div class="creative-card profile-result">
+      <h3>Profile preview</h3>
+      <div aria-live="polite">
+        <p data-preview-status></p>
+        <dl></dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="engineering" class="story-band creative-engineering" aria-labelledby="keepsake-engineering">
+  <h2 id="keepsake-engineering">Local storage and profile sharing</h2>
+  <div>
+    <p>I built Keepsake in SwiftUI with local Core Data storage on iPhone and Mac. Interactions and commitments link back to the person, so someone can return to a conversation and see the next action.</p>
+    <details>
+      <summary>Profile snapshot versioning and validation</summary>
+      <p>Profile Sharing serializes the selected self-profile fields and reads the preview back from those bytes. Editing a saved card creates a new version in the same lineage. The recipient reviews the claims before creating a person or attaching them to an existing record.</p>
+      <p>The serializer rejects unknown fields and duplicate field IDs or keys. Tests check that an unexpected <code>private_notes</code> key fails validation and that a QR code decodes to the original bytes. A profile that exceeds the QR limit can travel as a file.</p>
+      <p><a href="https://raw.githubusercontent.com/Zacro-Technologies/Private_Relationship_Notebook/3c2c9608b98a5b6bc615fc4a21033d35977189c3/Sources/RelationshipCore/ProfileCardSnapshots.swift">Profile snapshot serializer</a></p>
+    </details>
+    <details>
+      <summary>Local Core Data and CloudKit storage</summary>
+      <p>Local-only mode opens separate stores for the relationship vault, owned profiles, and derived data. Cloud mode puts the synchronized entity families in one private CloudKit-backed store to satisfy Core Data’s container and scope constraint. The derived store stays local in both modes.</p>
+      <p><a href="https://raw.githubusercontent.com/Zacro-Technologies/Private_Relationship_Notebook/3c2c9608b98a5b6bc615fc4a21033d35977189c3/Sources/RelationshipCore/PersistenceController.swift">Store configuration</a></p>
+    </details>
+    <details>
+      <summary>Search index validation and rebuild</summary>
+      <p>The local search index checks its persisted schema version, checksum, and record identifiers at startup. It discards an invalid snapshot and requests a rebuild. A rebuild stages documents in pages, then persists the replacement before swapping the active index so searches can continue using the previous generation.</p>
+      <p><a href="https://raw.githubusercontent.com/Zacro-Technologies/Private_Relationship_Notebook/3c2c9608b98a5b6bc615fc4a21033d35977189c3/Sources/RelationshipCore/LocalSearchIndex.swift">Search index and rebuild</a></p>
+    </details>
+    <details>
+      <summary>CloudKit migration and deletion state</summary>
+      <p>The app writes a protected migration checkpoint with records, portrait bytes, and deletion state. It validates portrait payloads before updating the CloudKit destination. Earlier formats lack complete deletion data, so the app retains the old checkpoint for recovery and requires a fresh one from the local notebook.</p>
+      <p><a href="https://raw.githubusercontent.com/Zacro-Technologies/Private_Relationship_Notebook/3c2c9608b98a5b6bc615fc4a21033d35977189c3/Sources/RelationshipCore/CloudVaultMigration.swift">Migration checkpoint and validation</a></p>
+    </details>
+  </div>
+  <figure class="system-diagram">
+    <figcaption><strong>Local storage and optional iCloud mirroring</strong><span>The iPhone and Mac apps read and write their local Core Data stores.</span></figcaption>
+    <div class="system-flow">
+      <div class="flow-stage">
+        <span class="stage-label">iPhone and Mac</span>
+        <div class="flow-node"><strong>SwiftUI and notebook stores</strong><small>People, interactions, commitments, and profile snapshots</small></div>
+      </div>
+      <span class="flow-connector"><span>Local reads and writes</span></span>
+      <div class="flow-stage">
+        <span class="stage-label">On-device Core Data</span>
+        <div class="flow-node"><strong>Vault.sqlite</strong><small>Relationship records and, in iCloud mode, owned profile snapshots</small></div>
+        <div class="flow-node"><strong>Derived.sqlite</strong><small>Rebuildable records that stay on the device</small></div>
+      </div>
+      <span class="flow-connector"><span>Optional vault mirroring</span></span>
+      <div class="flow-stage">
+        <span class="stage-label">iCloud</span>
+        <div class="flow-node"><strong>Private CloudKit database</strong><small>Mirrors the account’s vault between devices</small></div>
+      </div>
+    </div>
+    <p class="flow-detail">Local-only mode keeps owned profile snapshots in <code>OwnedProfiles.sqlite</code>. The iCloud configuration consolidates both synchronized record groups into the vault. <a href="https://raw.githubusercontent.com/Zacro-Technologies/Private_Relationship_Notebook/3c2c9608b98a5b6bc615fc4a21033d35977189c3/Sources/RelationshipCore/PersistenceController.swift">Store configuration</a></p>
+  </figure>
+</section>
+<div class="work-sources"><a href="https://github.com/Zacro-Technologies/Private_Relationship_Notebook">Project repository</a></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="mono">Takami Marsh · Product design &amp; prototyping</p>
+      <a href="index.html">Selected work <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

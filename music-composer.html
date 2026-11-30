@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A C++ composition assistant that suggests the next note under melodic and harmonic constraints.">
+  <meta name="theme-color" content="#f7efe1">
+  <title>Traditional Music Composer · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="research-projects.css">
+  <script src="research-demos.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="music-composer">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail">
+    <div class="wrap">
+      <header class="work-intro score-cover">
+        <p class="eyebrow">Traditional Music Composer · C++</p>
+        <h1>A rule-based solver for melody and harmony</h1>
+        <p>The solver uses both pitch and note spelling to find continuations that fit a second voice.</p>
+      </header>
+
+      <figure class="project-shot score-hero">
+        <a href="assets/projects/music-composer/enharmonic-keys.webp"><img src="assets/projects/music-composer/enharmonic-keys.webp" width="1400" height="752" alt="A piano keyboard highlights the key shared by D sharp and E flat. The solver gives them different melodic and harmonic interval labels." fetchpriority="high"></a>
+        <figcaption><strong>Enharmonic note spellings</strong><span>D sharp and E flat share a piano key. Their interval names differ.</span></figcaption>
+      </figure>
+
+      <section class="research-demo" data-demo="composer" aria-labelledby="composer-title" hidden>
+        <header><p class="eyebrow">Compiled C++ results</p><h2 id="composer-title">Candidate notes and intervals</h2><p>Starting on C, choose a direction and reference pitch to see the solver’s candidates.</p></header>
+        <div class="demo-fields"><label class="demo-field">Reference pitch <select name="reference"><option>G</option><option>F</option><option>C</option></select></label>
+          <label class="demo-field">Melodic direction <select name="direction"><option value="up">Ascending</option><option value="down">Descending</option></select></label></div>
+        <table><caption></caption><thead><tr><th scope="col">Candidate</th><th scope="col">From melody</th><th scope="col">Against reference</th></tr></thead><tbody></tbody></table>
+        <script type="application/json">{"C": {"up": [["P1", "P1", "mC"], ["A1", "A1", "#C"], ["m3", "m3", "bE"], ["M3", "M3", "mE"], ["A3", "A3", "#E"], ["P5", "P5", "mG"]], "down": [["P1", "P1", "mC"], ["A6", "D3", "#A"], ["M6", "m3", "mA"], ["m6", "M3", "bA"], ["P5", "P4", "mG"]]}, "F": {"up": [["P5", "P1", "mC"], ["A5", "A1", "#C"], ["m6", "m2", "bD"], ["M6", "M2", "mD"], ["A6", "A2", "#D"], ["P1", "P4", "mF"]], "down": [["P5", "P1", "mC"], ["A3", "D3", "#A"], ["M3", "m3", "mA"], ["m3", "M3", "bA"], ["P1", "P5", "mF"]]}, "G": {"up": [["P5", "M2", "mD"], ["A5", "A2", "#D"], ["m6", "m3", "bE"], ["M6", "M3", "mE"], ["A6", "A3", "#E"], ["P1", "P5", "mG"]], "down": [["A3", "D2", "#B"], ["M3", "m2", "mB"], ["m3", "M2", "bB"], ["P1", "P4", "mG"]]}}</script>
+      </section>
+      <details class="research-method" id="method">
+        <summary>Interval lookup for D sharp and E flat</summary>
+        <div><p>Both candidates sit three semitones above C. Counting letter names gives two steps from C to D and three from C to E, so the lookup returns an augmented second for D♯ and a minor third for E♭.</p>
+          <p>The C++ generator checks each candidate against the harmonic reference. With G below, those spellings yield an augmented fifth and a minor sixth. Both pass the filter, so both survive in the candidate table with their original melodic intervals.</p></div>
+      </details>
+
+      <section class="score-listening" aria-labelledby="listen-title">
+        <div>
+          <h2 id="listen-title">Generated audio sample</h2>
+          <p>The Python companion builds a melody, adds chord tones, and synthesizes the result with sine waves. This run produced twelve chords at 90 BPM.</p>
+          <audio controls preload="none" aria-label="Twelve generated chords at 90 beats per minute" src="assets/projects/music-composer/generated-song.mp3"></audio>
+        </div>
+        <figure class="project-shot">
+          <a href="assets/projects/music-composer/generated-phrase.webp"><img loading="lazy" src="assets/projects/music-composer/generated-phrase.webp" width="1400" height="680" alt="A piano-roll view of the generated phrase, with cream bars for melody notes and rose bars for added chord tones."></a>
+          <figcaption><strong>The generated piano roll</strong><span>Each bar shows a pitch and its duration in the same phrase you can hear above.</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="system-story">
+        <header><h2>Pitch representation and candidate filtering</h2><p class="system-stack">C++ interval solver · Standard library</p></header>
+
+        <figure class="system-diagram" aria-labelledby="architecture-title">
+      <figcaption><strong id="architecture-title">From a melody note to a set of harmonic choices</strong><span>Two checks constrain each proposed note.</span></figcaption>
+      <div class="system-flow">
+        <div class="flow-stage"><span class="stage-label">Inputs</span><div class="flow-node"><strong>Previous melody note</strong><small>The composer supplies a spelled pitch and a direction.</small></div></div>
+        <span class="flow-connector"><span>pitch + direction</span></span>
+        <div class="flow-stage"><span class="stage-label">Melodic candidates</span><div class="flow-node"><strong>Interval lookup</strong><small>Enumerate pitches at allowed intervals. Preserve the letter name and accidental.</small></div></div>
+        <span class="flow-connector"><span>candidate spellings</span></span>
+        <div class="flow-stage"><span class="stage-label">Harmonic filter</span><div class="flow-node"><strong>Reference pitch</strong><small>Check each candidate against the accompanying voice.</small></div><div class="flow-node"><strong>Returned choice</strong><small>Keep the pitch with both its melodic and harmonic interval.</small></div></div>
+      </div>
+    </figure>
+        <div class="work-sources"><a href="https://github.com/takamimarsh/traditional_music_composer">Project repository</a><a href="https://github.com/takamimarsh/traditional_music_composer/tree/HEAD/source_code">C++ source</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p class="mono">Takami Marsh · Product design &amp; prototyping</p><a href="index.html">Selected work</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I built a four-week planner that turns an 800 m race time, base mileage and an intensity choice into a schedule with explicit training paces.">
+  <meta name="theme-color" content="#eaf4ff">
+  <title>800 m training planner · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="software-projects.css">
+  <script src="software-workflows.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="800m">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail"><div class="wrap">
+<header class="work-intro software-intro software-intro-featured">
+        <div class="software-intro-copy">
+          <p class="software-project-name">800 m training planner</p>
+          <h1>Constraint-based 800&nbsp;m training plans</h1>
+          <p>Race time sets the paces. Mileage and intensity shape the four-week schedule.</p>
+        </div>
+        <figure class="software-intro-feature">
+          <a href="assets/projects/800m/training-calendar.webp"><img src="assets/projects/800m/training-calendar.webp" width="1490" height="906" alt="Opening week of the training table, with morning and evening sessions and hard efforts highlighted in red." fetchpriority="high"></a>
+        </figure>
+      </header>
+      <section class="software-workflow" aria-labelledby="feature-title">
+        <header class="software-workflow-header">
+          <h2 id="feature-title">Calculate paces and weekly targets</h2>
+        </header>
+        <div class="software-workflow-grid">
+          <form data-planner class="workflow-controls">
+            <div class="workflow-field-pair">
+              <label>800 m personal best
+                <input type="text" name="raceTime" value="1:50" required pattern="[0-9]:[0-5][0-9]" aria-describedby="race-format">
+              </label>
+              <label>Weekly distance (km)
+                <input type="number" name="distance" min="20" max="120" step="1" value="50" required>
+              </label>
+            </div>
+            <small id="race-format">Use minutes and seconds, like 1:50.</small>
+            <div class="workflow-field">
+              <label for="planner-intensity">Training intensity</label>
+              <select id="planner-intensity" name="intensity">
+                <option value="1">Easy</option><option value="2" selected>Normal</option><option value="3">Hard</option>
+              </select>
+            </div>
+            <button type="submit">Calculate targets</button>
+          </form>
+          <div class="workflow-result" aria-live="polite">
+            <h3>Weekly distance targets</h3>
+            <div class="planner-targets">
+              <div style="--bar: 83%"><span>Week 1</span><strong data-target>50 km</strong></div>
+              <div style="--bar: 92%"><span>Week 2</span><strong data-target>55 km</strong></div>
+              <div style="--bar: 97%"><span>Week 3</span><strong data-target>58 km</strong></div>
+              <div style="--bar: 58%"><span>Week 4 · Recovery</span><strong data-target>35 km</strong></div>
+            </div>
+            <p data-session-target>The builder aims for 2 hard AM sessions and 2 hard PM sessions each week.</p>
+            <dl class="workflow-metrics planner-paces">
+              <div><dt>Easy</dt><dd data-pace="0.53">4:19/km</dd></div>
+              <div><dt>Steady</dt><dd data-pace="0.60">3:49/km</dd></div>
+              <div><dt>Threshold</dt><dd data-pace="0.65">3:32/km</dd></div>
+              <div><dt>VO₂max</dt><dd data-pace="0.75">3:03/km</dd></div>
+              <div><dt>Race</dt><dd data-pace="1">2:18/km</dd></div>
+              <div><dt>Speed</dt><dd data-pace="1.10">2:05/km</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section class="software-decisions" aria-labelledby="decisions-title" id="engineering-details">
+        <h2 id="decisions-title">Training plan generation</h2>
+        <div class="software-decisions-grid">
+          <div><h3>Pace calculation</h3><p>Each pace uses a fixed fraction of the runner’s average 800 m speed. The week builder uses mileage and intensity to select AM and PM sessions.</p></div>
+          <div><h3>Weekly schedule validation</h3><p>A week needs two nonconsecutive plyometrics sessions, the right number of hard sessions, and mileage within 15% of its target. After 40 failed candidates, the planner flags the week.</p></div>
+        </div>
+        <figure class="system-diagram">
+          <figcaption><strong>Training planner data flow</strong><span>The original four-week planner runs entirely in the browser.</span></figcaption>
+          <div class="system-flow">
+            <div class="flow-stage">
+              <span class="stage-label">Browser form</span>
+              <div class="flow-node"><strong>Runner profile</strong><small>800 m time, weekly distance, intensity</small></div>
+            </div>
+            <span class="flow-connector"><span>Profile inputs</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">JavaScript planner</span>
+              <div class="flow-node"><strong>PaceCalculator</strong><small>Converts race speed to pace zones</small></div>
+              <div class="flow-node"><strong>Week generator</strong><small>Builds and checks AM and PM schedules</small></div>
+            </div>
+            <span class="flow-connector"><span>Plan and calculated paces</span></span>
+            <div class="flow-stage">
+              <span class="stage-label">Browser outputs</span>
+              <div class="flow-node"><strong>Plan table and Chart.js</strong><small>Daily sessions, weekly distance and load</small></div>
+              <div class="flow-node"><strong>localStorage</strong><small>Stores a plan snapshot when saved</small></div>
+            </div>
+          </div>
+          <p class="flow-detail">The athlete profile and saved plans use separate storage keys. Loading a plan restores its workouts and recomputes paces from the saved race time.</p>
+        </figure>
+        <div class="engineering-notes">
+          <details>
+            <summary>Pace and mileage formulas</summary>
+            <div class="engineering-detail"><p><code>PaceCalculator</code> converts the 800 m time to metres per second, then multiplies by 0.53, 0.60, 0.65, 0.75, 1.00, or 1.10 for the six pace zones. It divides 1,000 metres by each speed to get seconds per kilometre.</p>
+                <p>Weekly targets are 100%, 110%, 115%, and 70% of base distance. The last three round to whole kilometres. A 50 km baseline gives 50, 55, 58, and 35 km.</p></div>
+          </details>
+          <details>
+            <summary>Session placement and mileage limits</summary>
+            <div class="engineering-detail"><p><code>generateWeek</code> starts with Saturday’s long run and a full Sunday rest day. It shuffles weekdays for hard sessions, fills the remaining slots, then adjusts distance on Tier 1 workouts whose first set is continuous. Each adjustment is capped at 25% with a 2 km floor. A progression run can still count as a hard morning session during validation.</p>
+                <p><code>validateWeek</code> allows one fewer or one more hard morning session than the chosen target, with a minimum of one. Evening sessions must meet the target and can exceed it by one. The week also needs exactly two nonconsecutive plyometrics sessions and a distance within 15% of target.</p></div>
+          </details>
+          <details>
+            <summary>Plan storage and retry limits</summary>
+            <div class="engineering-detail"><p>The planner stores the athlete profile separately from saved plans. Saved plans contain the profile, calculated paces, and generated week data, so reopening a plan restores its particular workouts. After 40 rejected candidates, the renderer marks the unfilled week and continues with the others.</p></div>
+          </details>
+        </div>
+        <div class="work-sources"><a href="https://raw.githubusercontent.com/takamimarsh/800m/d1ca0014b52dd0da9fafe2e92787872ec3488caf/index.html">Original planner source</a></div>
+      </section>
+      <section class="project-gallery" aria-labelledby="project-gallery-title">
+        <header class="project-gallery-header">
+          <h2 id="project-gallery-title">Profile, workouts and training load</h2>
+          <p>These captures run the original standalone planner from its archived source revision. The 1:50 example uses a 50 km baseline.</p>
+        </header>
+        <div class="project-gallery-grid">
+          <figure class="project-shot">
+            <a href="assets/projects/800m/athlete-profile.webp"><img src="assets/projects/800m/athlete-profile.webp" width="1440" height="619" alt="Athlete profile and training paces for the 1:50 example runner." loading="lazy"></a>
+            <figcaption><strong>Athlete profile</strong><span>The runner sets a personal best, base mileage and the number of hard sessions.</span></figcaption>
+          </figure>
+          <figure class="project-shot">
+            <a href="assets/projects/800m/training-load.webp"><img src="assets/projects/800m/training-load.webp" width="1460" height="552" alt="Chart of distance and load with three blue bars and an orange recovery-week bar." loading="lazy"></a>
+            <figcaption><strong>Volume and training load</strong><span>Chart.js shows weekly mileage in bars and training load as a line.</span></figcaption>
+          </figure>
+          <figure class="project-shot">
+            <a href="assets/projects/800m/workout-details.webp"><img src="assets/projects/800m/workout-details.webp" width="1020" height="697" alt="Recovery Run detail dialog with purpose, description and intensity." loading="lazy"></a>
+            <figcaption><strong>A session’s purpose</strong><span>Clicking a workout opens its explanation, intensity and benefits.</span></figcaption>
+          </figure>
+          <figure class="project-shot">
+            <a href="assets/projects/800m/training-paces.webp"><img src="assets/projects/800m/training-paces.webp" width="749" height="680" alt="Pace table from easy through speed after entering a 2:04 personal best." loading="lazy"></a>
+            <figcaption><strong>Paces follow the personal best</strong><span>Changing the example to 2:04 updates all six intensity zones.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-wide">
+            <a href="assets/projects/800m/saved-block.webp"><img src="assets/projects/800m/saved-block.webp" width="1350" height="304" alt="Saved plan row with date, profile and controls for loading or deleting." loading="lazy"></a>
+            <figcaption><strong>Saved in the browser</strong><span>Save plans in localStorage or export them as JSON.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="mono">Takami Marsh · Product design &amp; prototyping</p>
+      <a href="index.html">Selected work <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

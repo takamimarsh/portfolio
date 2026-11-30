@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A digit-recognition experiment using handwriting samples, rotation, and class-conditional generation.">
+  <meta name="theme-color" content="#111913">
+  <title>Learning a handwriting style · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="research-projects.css">
+  <script src="research-demos.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="handwriting">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail">
+    <div class="wrap">
+      <header class="work-intro">
+        <div><p class="eyebrow">Handwriting recognition · PyTorch</p><h1>Personalized digit recognition from a few examples</h1></div>
+        <div class="experiment-summary">
+          <p>I compared rotation, GAN-generated digits, and small sets of real handwriting samples.</p>
+        </div>
+      </header>
+
+      <figure class="project-shot lab-hero">
+        <a href="assets/projects/handwriting/writer-digits.webp"><img src="assets/projects/handwriting/writer-digits.webp" width="1400" height="768" alt="Fifty hand-drawn digits grouped in columns from zero to nine. Loops, slant, and stroke length vary within each column." fetchpriority="high"></a>
+        <figcaption><strong>Collected handwriting</strong><span>Five samples per digit, enlarged from 28 × 28 pixels.</span></figcaption>
+      </figure>
+
+      <section class="research-demo" data-demo="digits" aria-labelledby="digits-title" hidden>
+        <header><p class="eyebrow">Checkpoint inspection</p><h2 id="digits-title">Predictions by checkpoint</h2><p>Only the writer-adapted checkpoint recognized the featured 4, 5, and 8. All ten examples here were selected from its correct predictions.</p></header>
+        <fieldset class="digit-picker"><legend>Choose a handwriting sample</legend><div>
+            <label><input type="radio" name="sample" value="4" checked><img src="assets/projects/handwriting/image_1736436749199.png" width="28" height="28" alt=""><span>Digit 4</span></label>
+            <label><input type="radio" name="sample" value="5"><img src="assets/projects/handwriting/image_1736433073794.png" width="28" height="28" alt=""><span>Digit 5</span></label>
+            <label><input type="radio" name="sample" value="8"><img src="assets/projects/handwriting/image_1736433036722.png" width="28" height="28" alt=""><span>Digit 8</span></label>
+          </div>
+          <details class="additional-digits">
+            <summary>More digit samples</summary>
+            <div><label><input type="radio" name="sample" value="0"><img src="assets/projects/handwriting/image_1736435930246.png" width="28" height="28" alt=""><span>Digit 0</span></label>
+              <label><input type="radio" name="sample" value="1"><img src="assets/projects/handwriting/image_1736433216388.png" width="28" height="28" alt=""><span>Digit 1</span></label>
+              <label><input type="radio" name="sample" value="2"><img src="assets/projects/handwriting/image_1736435527509.png" width="28" height="28" alt=""><span>Digit 2</span></label>
+              <label><input type="radio" name="sample" value="3"><img src="assets/projects/handwriting/image_1736432967628.png" width="28" height="28" alt=""><span>Digit 3</span></label>
+              <label><input type="radio" name="sample" value="6"><img src="assets/projects/handwriting/image_1736436719073.png" width="28" height="28" alt=""><span>Digit 6</span></label>
+              <label><input type="radio" name="sample" value="7"><img src="assets/projects/handwriting/image_1736496473875.png" width="28" height="28" alt=""><span>Digit 7</span></label>
+              <label><input type="radio" name="sample" value="9"><img src="assets/projects/handwriting/image_1736433356898.png" width="28" height="28" alt=""><span>Digit 9</span></label></div>
+          </details>
+        </fieldset>
+        <div class="sample-results"><figure><img class="digit-input" width="28" height="28" alt=""><figcaption>Original 28 × 28 input</figcaption></figure>
+          <table><caption>Recorded predictions</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Read as</th></tr></thead><tbody></tbody></table>
+        </div>
+        <p class="checkpoint-context">Across all 255 samples, rotation + GAN read 212 correctly. With ten writer examples per digit, the adapted model read 215. This collection can overlap the adaptation data.</p>
+        <script type="application/json">{"4": [6, 6, 6, 4], "5": [0, 0, 6, 5], "8": [0, 5, 5, 8], "0": [3, 0, 0, 0], "1": [5, 1, 1, 1], "2": [2, 4, 4, 2], "3": [3, 3, 3, 3], "6": [5, 6, 5, 6], "7": [7, 1, 7, 7], "9": [7, 9, 7, 9]}</script>
+      </section>
+      <details class="research-method" id="method">
+        <summary>Model architecture and evaluation</summary>
+        <div><p>All eight checkpoints use the same PyTorch classifier. Each 28 × 28 grayscale input goes through three 3 × 3 convolutions with 32, 64, and 64 channels. Three pooling steps leave 576 features for a 128-unit layer and ten digit scores.</p>
+          <p>For evaluation, I normalized each grayscale image using the MNIST mean and standard deviation and took the class with the highest output score. The baseline read 198 of 255 correctly. Widening the rotation range brought that to 210.</p></div>
+      </details>
+
+      <section class="project-gallery" aria-labelledby="project-gallery-title">
+        <header class="project-gallery-header">
+          <h2 id="project-gallery-title">Inputs, predictions, and errors</h2>
+          <p>I ran the eight saved classifiers against the digit images checked into the repository. The paper reports a separate set of trials across five writers.</p>
+        </header>
+        <div class="project-gallery-grid lab-grid">
+          <figure class="project-shot">
+            <a href="assets/projects/handwriting/rotation-input.webp"><img loading="lazy" src="assets/projects/handwriting/rotation-input.webp" width="1030" height="698" alt="The same handwritten five appears at minus 30 degrees, upright, and at plus 30 degrees."></a>
+            <figcaption><strong>Rotation augmentation</strong><span>Applying the original rotation bounds to one of the collected fives preserves the classification label.</span></figcaption>
+          </figure>
+          <figure class="project-shot">
+            <a href="assets/projects/handwriting/checkpoint-results.webp"><img loading="lazy" src="assets/projects/handwriting/checkpoint-results.webp" width="1030" height="698" alt="Horizontal bar chart showing the locally measured accuracy of the eight saved checkpoints."></a>
+            <figcaption><strong>Saved checkpoint comparison</strong><span>On 255 images, the baseline scored 77.6% and the highest checkpoints scored 84.3%. The collection can overlap with samples used for adaptation.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-wide">
+            <a href="assets/projects/handwriting/confusion-matrices.webp"><img loading="lazy" src="assets/projects/handwriting/confusion-matrices.webp" width="1030" height="834" alt="Side-by-side confusion matrices show the number of occurrences of each labeled and predicted digit pair for two classifiers."></a>
+            <figcaption><strong>Confusion matrices</strong><span>Each row represents a labeled digit. Counts off the diagonal record a prediction for a different digit.</span></figcaption>
+          </figure>
+          <figure class="project-shot project-shot-wide paper-results">
+            <a href="assets/projects/handwriting/paper-results.webp"><img loading="lazy" src="assets/projects/handwriting/paper-results.webp" width="855" height="289" alt="The research paper’s original Japanese results chart and data table report recognition rates for the eight training methods across five trials."></a>
+            <figcaption><strong>Reported study results</strong><span>The original results figure and table from the paper.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="system-story">
+        <header><h2>Classifier training</h2><p class="system-stack">Convolutional classifier · Conditional GAN</p></header>
+
+        <figure class="system-diagram" aria-labelledby="architecture-title">
+      <figcaption><strong id="architecture-title">Digit classifier architecture</strong><span>All eight checkpoints share the same network. Their training data differ.</span></figcaption>
+      <div class="system-flow">
+        <div class="flow-stage"><span class="stage-label">Input</span><div class="flow-node"><strong>28 × 28 grayscale digit</strong><small>Resize and normalize using MNIST statistics.</small></div></div>
+        <span class="flow-connector"><span>784 pixels</span></span>
+        <div class="flow-stage"><span class="stage-label">Feature extraction</span><div class="flow-node"><strong>Three convolution blocks</strong><small>32, 64, then 64 channels. Each block uses batch normalization, ReLU, and max pooling.</small></div></div>
+        <span class="flow-connector"><span>576 features</span></span>
+        <div class="flow-stage"><span class="stage-label">Classification</span><div class="flow-node"><strong>128-unit hidden layer</strong><small>ReLU and dropout during training.</small></div><div class="flow-node"><strong>Ten digit scores</strong><small>At evaluation, take the highest-scoring class.</small></div></div>
+      </div>
+    </figure>
+    <div class="system-copy"><p><strong>Shared architecture.</strong> Each checkpoint uses a three-block convolutional classifier with batch normalization, ReLU and max pooling. The training scripts vary the input distribution. The baseline allows 5° of rotation, while the rotation variant allows 30°.</p><p><strong>Training data.</strong> The GAN-assisted script can combine class-labeled generated digits with MNIST. It also crops and translates the MNIST examples. I compared individual predictions and confusion matrices because the difference between these checkpoints includes all those training choices.</p></div>
+        <div class="work-sources"><a href="https://github.com/takamimarsh/ai_ocr_gan">Project repository</a><a href="https://raw.githubusercontent.com/takamimarsh/ai_ocr_gan/3c8807d0ce64f5d2f9e2ecf13603e865089f2b75/benchmark.py">Evaluation code</a><a href="https://raw.githubusercontent.com/takamimarsh/ai_ocr_gan/3c8807d0ce64f5d2f9e2ecf13603e865089f2b75/AI-OCR_Research.pdf">Research paper</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p class="mono">Takami Marsh · Product design &amp; prototyping</p><a href="index.html">Selected work</a></div>
+  </footer>
+</body>
+</html>

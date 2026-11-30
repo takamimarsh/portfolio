@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tsutsuura, a released Japanese iPhone app for sharing a daily question with family.">
+  <meta name="theme-color" content="#292b2c">
+  <title>Tsutsuura · つつうら · Takami Marsh</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tm.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="project-visuals.css">
+  <link rel="stylesheet" href="creative-projects.css">
+  <script src="mark-editor.js" defer></script>
+  <script src="gallery-viewer.js" defer></script>
+  <script src="site-navigation.js" defer></script>
+  <link rel="stylesheet" href="architecture.css">
+</head>
+<body data-project="tsutsuura">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="index.html">Takami Marsh</a>
+      <nav class="site-nav" aria-label="Main"><a href="index.html#hardware">Hardware</a><a href="index.html#experience">Experience</a><a href="index.html#software">Software</a></nav>
+    </div>
+  </header>
+  <main id="main" class="work-detail"><div class="wrap">
+<header class="work-intro">
+  <div><p class="eyebrow">Tsutsuura · <span lang="ja">つつうら</span></p><h1>A family journal across time zones</h1></div>
+  <p>A shared daily question brings voice and text answers into one family timeline.</p>
+</header>
+<figure class="mobile-project-hero">
+  <div class="mobile-project-hero-media"><a href="assets/projects/tsutsuura/phone-family.webp"><img src="assets/projects/tsutsuura/phone-family.webp" alt="Tsutsuura’s daily question and a family member’s Japanese answer" width="736" height="1600" loading="lazy"></a></div>
+  <figcaption>Family feed</figcaption>
+</figure>
+<nav class="project-jumps" aria-label="On this page">
+  <a href="#screens">Screens</a>
+  <a href="#mark-editor">Mark editor</a>
+  <a href="#engineering">Engineering</a>
+</nav>
+<figure class="project-shot project-shot-wide tsutsuura-cover">
+  <a href="assets/projects/tsutsuura/store-spread.webp"><img src="assets/projects/tsutsuura/store-spread.webp" alt="Four charcoal-and-cyan Japanese App Store posters for family answers, composing, personal history, and hand-drawn marks" width="1196" height="622" fetchpriority="high"></a>
+  <figcaption><strong>Japanese App Store artwork</strong></figcaption>
+</figure>
+<div class="release-strip"><span>Released 18 November 2026</span><a href="https://apps.apple.com/jp/app/id6800383132">View on the App Store</a></div>
+<section id="screens" class="project-gallery" aria-labelledby="project-gallery-title">
+  <header class="project-gallery-header">
+    <h2 id="project-gallery-title">Tsutsuura iPhone screens</h2>
+    <p>Japanese App Store screenshots with fictional family data.</p>
+  </header>
+  <div class="project-gallery-grid">
+    <figure class="project-shot project-shot-tall">
+      <a href="assets/tsutsuura-family.webp"><img src="assets/tsutsuura-family.webp" alt="Family feed with today's prompt, participation meter and a shared answer" width="713" height="1550" loading="lazy"></a>
+      <figcaption><strong>Family feed</strong><span>One shared prompt and a participation meter.</span></figcaption>
+    </figure>
+    <figure class="project-shot project-shot-tall">
+      <a href="assets/tsutsuura-answer.webp"><img src="assets/tsutsuura-answer.webp" alt="Answer composer with a text field, voice recording and photo attachments" width="713" height="1550" loading="lazy"></a>
+      <figcaption><strong>Answer composer</strong><span>Write, record, or add photos.</span></figcaption>
+    </figure>
+    <figure class="project-shot project-shot-tall">
+      <a href="assets/tsutsuura-history.webp"><img src="assets/tsutsuura-history.webp" alt="The personal tab with a search field above previous answers" width="713" height="1550" loading="lazy"></a>
+      <figcaption><strong>Answer archive</strong><span>Find a past question or reply.</span></figcaption>
+    </figure>
+    <figure class="project-shot project-shot-tall">
+      <a href="assets/tsutsuura-mark.webp"><img src="assets/tsutsuura-mark.webp" alt="White diagonal line across the charcoal 16 by 16 personal mark canvas" width="713" height="1550" loading="lazy"></a>
+      <figcaption><strong>Personal mark</strong><span>A hand-drawn signature rendered as pixels.</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section id="mark-editor" class="creative-workflow tsutsuura-workflow" aria-labelledby="feature-title">
+  <header>
+    <h2 id="feature-title">Personal mark editor</h2>
+    <p>A fast stroke can skip cells. I fill the line between touch samples so each signature stays continuous on a 16 × 16 grid.</p>
+    <p><a href="https://raw.githubusercontent.com/toshizo-link/tsutsuura/e191d39f828e9819c7c788e5ce8ba3e6166c099d/tsutsuura/tsutsuura/PersonalMarkEditor.swift">Swift stroke renderer</a></p>
+  </header>
+  <details class="mark-lab" hidden>
+    <summary>Open the mark editor</summary>
+    <div class="mark-layout">
+      <p id="mark-help">Drag to draw. On a keyboard, use the arrow keys and press Space to apply the selected tool.</p>
+      <div class="mark-tools">
+        <label><input type="checkbox" data-erase> Erase</label>
+        <button type="button" data-undo disabled>Undo</button>
+        <button type="button" data-clear disabled>Clear grid</button>
+      </div>
+      <canvas data-mark-grid width="320" height="320" tabindex="0" role="application" aria-label="Personal mark drawing grid" aria-describedby="mark-help"></canvas>
+      <div class="mark-result">
+        <div class="mark-preview">
+          <canvas data-mark-preview width="48" height="48" aria-hidden="true"></canvas>
+          <span>Mark beside a name</span>
+        </div>
+        <p class="mark-readout" aria-live="polite"></p>
+        <details class="mark-payload">
+          <summary>Show encoded mark</summary>
+          <p>Each line shows one row of the 256-character string.</p>
+          <pre aria-label="Row-major pixel data"></pre>
+        </details>
+      </div>
+    </div>
+  </details>
+</section>
+<section id="engineering" class="story-band creative-engineering" aria-labelledby="tsutsuura-engineering">
+  <h2 id="tsutsuura-engineering">Family scheduling and answer synchronization</h2>
+  <div>
+    <p>I worked on the SwiftUI client and PHP backend with the Toshizo team. My UI tests covered account setup, audio playback, and answer photos.</p>
+    <details>
+      <summary>Daily question scheduling across time zones</summary>
+      <p>The server records one question per family and local date. The feed and reminder worker read the same row. An XCTest checks that one release appears at 17:34 on October 5 in Toronto and 06:34 on October 6 in Tokyo.</p>
+    </details>
+    <details>
+      <summary>Answer validation and retries</summary>
+      <p>Before saving an answer, the service locks the family row and rechecks the active question. If the response was lost after a successful save, a retry with matching content returns the existing answer.</p>
+    </details>
+    <details>
+      <summary>Device pairing expiration</summary>
+      <p>A family can send a link or QR code valid for 72 hours. The six-digit number expires after 24. Keeping the shorter deadline in the original database column lets an older server enforce it after a rollback.</p>
+    </details>
+    <details>
+      <summary>Drawing and scroll gesture handling</summary>
+      <p>The SwiftUI editor embeds a UIKit touch surface with a one-finger recognizer that starts immediately. The enclosing scroll view waits for that recognizer to fail. A stroke that begins on the canvas takes priority over vertical scrolling, and ending or cancelling it clears the previous sample.</p>
+      <p>An XCUITest checks that a second stroke paints its 12 cells without bridging the gap to the first. It also checks the cell count after erasing and undo.</p>
+    </details>
+    <details>
+      <summary>Background feed refresh and pagination</summary>
+      <p>The app fetches the profile and first feed page in parallel. Before applying the responses, it checks whether the account, family calendar, or content-safety state changed. A newer answer, reaction, or profile update takes precedence over the older response.</p>
+      <p>When the family stays the same, the refresh merges previously loaded replies by answer ID and preserves the older-page cursor. With a complete member list, it excludes replies from people who have left.</p>
+    </details>
+  </div>
+  <figure class="system-diagram">
+    <figcaption><strong>Daily questions and answer submission</strong><span>The iPhone reads the current publication and sends an answer for that question.</span></figcaption>
+    <div class="system-flow">
+      <div class="flow-stage">
+        <span class="stage-label">iPhone app</span>
+        <div class="flow-node"><strong>SwiftUI and AppStore</strong><small>Family feed, answer draft, and session in Keychain</small></div>
+      </div>
+      <span class="flow-connector"><span>HTTPS requests</span></span>
+      <div class="flow-stage">
+        <span class="stage-label">PHP backend</span>
+        <div class="flow-node"><strong>DailyQuestionSchedule</strong><small>Resolves the family’s current publication</small></div>
+        <div class="flow-node"><strong>AppService</strong><small>Validates the question and writes the answer</small></div>
+      </div>
+      <span class="flow-connector"><span>SQL reads and writes</span></span>
+      <div class="flow-stage">
+        <span class="stage-label">SQLite</span>
+        <div class="flow-node"><strong>Daily publications</strong><small>Question, release time, and zone per family and date</small></div>
+        <div class="flow-node"><strong>Answers</strong><small>Question and author, unique per user and date</small></div>
+      </div>
+    </div>
+    <p class="flow-detail">The API rechecks the active question inside the write transaction. A matching retry returns an existing answer.</p>
+  </figure>
+</section>
+<div class="work-sources"><a href="https://apps.apple.com/jp/app/id6800383132">Japanese App Store listing</a><a href="https://github.com/toshizo-link/tsutsuura">Project repository</a></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="mono">Takami Marsh · Product design &amp; prototyping</p>
+      <a href="index.html">Selected work <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
