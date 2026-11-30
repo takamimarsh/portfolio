@@ -307,6 +307,8 @@
     display: grid; gap: 18px; padding-block: clamp(42px, 12vw, 68px);
   }
   .portfolio-home .masthead .eyebrow { margin-bottom: 16px; font-size: .7rem; line-height: 1.6; letter-spacing: .065em; }
+  .masthead-affiliations { display: block; }
+  .masthead-affiliations > span { display: none; }
   .portfolio-home .home-title { font-size: clamp(3rem, 12.6vw, 4.8rem); line-height: 1; letter-spacing: -.06em; }
   .masthead-intro p { max-width: 30ch; font-size: 1.125rem; line-height: 1.5; }
   .portfolio-home .hardware-feature {
