@@ -208,9 +208,8 @@
   .research-demo td:last-child { padding-right: 0; }
   .digit-picker { margin: 0 0 24px; }
   .digit-picker legend { margin-bottom: 12px; }
-  .digit-picker > div { grid-template-columns: repeat(3,minmax(0,1fr)); max-width: none; gap: 10px; }
-  .digit-picker label { min-height: 52px; place-content: center; padding: 8px; font-size: .94rem; }
-  .digit-picker label img { display: none; }
+  .digit-picker > div { max-width: none; gap: 6px; }
+  .digit-picker label { min-height: 56px; align-content: center; gap: 4px; padding: 4px 1px; }
   .sample-results { display: block; }
   .sample-results figure { display: flex; align-items: center; gap: 18px; margin: 0; }
   .sample-results .digit-input { width: 98px; }
@@ -223,13 +222,4 @@
   .system-story, .work-writing { margin-block: 60px; }
   .system-story .work-sources, .work-writing .work-sources { gap: 0 20px; }
   .system-story .work-sources a, .work-writing .work-sources a { display: inline-flex; align-items: center; min-height: 48px; }
-}
-
-.additional-digits { margin-top: .5rem; }
-.additional-digits summary { width: fit-content; cursor: pointer; padding: .65rem 0; }
-.additional-digits > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); max-width: 455px; gap: 6px; margin-block: .25rem .75rem; }
-@media (max-width: 640px) {
-  .additional-digits { margin-top: 10px; }
-  .additional-digits summary { min-height: 48px; }
-  .additional-digits > div { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
 }

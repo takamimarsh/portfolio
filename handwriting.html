@@ -38,22 +38,21 @@
       </figure>
 
       <section class="research-demo" data-demo="digits" aria-labelledby="digits-title" hidden>
-        <header><p class="eyebrow">Checkpoint inspection</p><h2 id="digits-title">Predictions by checkpoint</h2><p>Only the writer-adapted checkpoint recognized the featured 4, 5, and 8. All ten examples here were selected from its correct predictions.</p></header>
-        <fieldset class="digit-picker"><legend>Choose a handwriting sample</legend><div>
+        <header><p class="eyebrow">Checkpoint inspection</p><h2 id="digits-title">Predictions by checkpoint</h2><p>These ten samples were selected from the writer-adapted model’s correct predictions. On 4, 5, and 8, all three other checkpoints misread the digit.</p></header>
+        <fieldset class="digit-picker">
+          <legend>Choose a handwriting sample</legend>
+          <div>
+            <label><input type="radio" name="sample" value="0"><img src="assets/projects/handwriting/image_1736435930246.png" width="28" height="28" alt=""><span>Digit 0</span></label>
+            <label><input type="radio" name="sample" value="1"><img src="assets/projects/handwriting/image_1736433216388.png" width="28" height="28" alt=""><span>Digit 1</span></label>
+            <label><input type="radio" name="sample" value="2"><img src="assets/projects/handwriting/image_1736435527509.png" width="28" height="28" alt=""><span>Digit 2</span></label>
+            <label><input type="radio" name="sample" value="3"><img src="assets/projects/handwriting/image_1736432967628.png" width="28" height="28" alt=""><span>Digit 3</span></label>
             <label><input type="radio" name="sample" value="4" checked><img src="assets/projects/handwriting/image_1736436749199.png" width="28" height="28" alt=""><span>Digit 4</span></label>
             <label><input type="radio" name="sample" value="5"><img src="assets/projects/handwriting/image_1736433073794.png" width="28" height="28" alt=""><span>Digit 5</span></label>
+            <label><input type="radio" name="sample" value="6"><img src="assets/projects/handwriting/image_1736436719073.png" width="28" height="28" alt=""><span>Digit 6</span></label>
+            <label><input type="radio" name="sample" value="7"><img src="assets/projects/handwriting/image_1736496473875.png" width="28" height="28" alt=""><span>Digit 7</span></label>
             <label><input type="radio" name="sample" value="8"><img src="assets/projects/handwriting/image_1736433036722.png" width="28" height="28" alt=""><span>Digit 8</span></label>
+            <label><input type="radio" name="sample" value="9"><img src="assets/projects/handwriting/image_1736433356898.png" width="28" height="28" alt=""><span>Digit 9</span></label>
           </div>
-          <details class="additional-digits">
-            <summary>More digit samples</summary>
-            <div><label><input type="radio" name="sample" value="0"><img src="assets/projects/handwriting/image_1736435930246.png" width="28" height="28" alt=""><span>Digit 0</span></label>
-              <label><input type="radio" name="sample" value="1"><img src="assets/projects/handwriting/image_1736433216388.png" width="28" height="28" alt=""><span>Digit 1</span></label>
-              <label><input type="radio" name="sample" value="2"><img src="assets/projects/handwriting/image_1736435527509.png" width="28" height="28" alt=""><span>Digit 2</span></label>
-              <label><input type="radio" name="sample" value="3"><img src="assets/projects/handwriting/image_1736432967628.png" width="28" height="28" alt=""><span>Digit 3</span></label>
-              <label><input type="radio" name="sample" value="6"><img src="assets/projects/handwriting/image_1736436719073.png" width="28" height="28" alt=""><span>Digit 6</span></label>
-              <label><input type="radio" name="sample" value="7"><img src="assets/projects/handwriting/image_1736496473875.png" width="28" height="28" alt=""><span>Digit 7</span></label>
-              <label><input type="radio" name="sample" value="9"><img src="assets/projects/handwriting/image_1736433356898.png" width="28" height="28" alt=""><span>Digit 9</span></label></div>
-          </details>
         </fieldset>
         <div class="sample-results"><figure><img class="digit-input" width="28" height="28" alt=""><figcaption>Original 28 × 28 input</figcaption></figure>
           <table><caption>Recorded predictions</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Read as</th></tr></thead><tbody></tbody></table>
