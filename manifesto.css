@@ -1,0 +1,25 @@
+.manifesto {
+  max-width: 42rem;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.manifesto header {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.manifesto h1 {
+  margin: 0;
+  font-size: clamp(2.125rem, 6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.manifesto > p {
+  margin: 0;
+  font: clamp(1.125rem, 1.6vw, 1.3125rem)/1.65 Georgia, serif;
+}
+
+.manifesto > p + p { margin-top: 1.2em; }
