@@ -226,7 +226,8 @@
   padding-block: clamp(32px, 5vw, 64px);
   border-block: 1px solid var(--line);
 }
-.experience-section h2 { margin-bottom: 6px; }
+.experience-section h2 { display: flex; align-items: center; gap: .3em; margin-bottom: 6px; }
+.experience-section h2 img { flex: none; width: 1.2em; height: 1.2em; }
 .experience-role { font-size: 1.1rem; font-weight: 650; }
 .experience-section p { margin-top: 0; }
 @media (max-width: 640px) {

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <title>Toshizo</title>
+  <desc>Scalable geometry traced from the official Toshizo icon.</desc>
+  <rect width="1000" height="1000" fill="#2B2B2B"/>
+  <path fill="#F5AC72" d="M140 140L425.1911 140 694.9436 295.198 623.365 415.6049 380.7161 276.0023 302.0026 412.8158 542.6927 551.2944 359.1657 860 140 860 140 598.0464 312.458 697.2693 391.1654 560.4519 140 415.9424Z"/>
+  <path fill="#F5AC72" d="M540.669 140L609.2927 140 741.8728 216.2842 724.3576 245.6845Z"/>
+  <path fill="#F5AC72" d="M724.7676 140L787.2437 140 771.271 166.7612Z"/>
+  <path fill="#2FADD7" d="M860 241.9952L860 600 647.4024 600Z"/>
+  <path fill="#2FADD7" d="M611.767 660L860 660 860 860 492.9993 860Z"/>
+</svg>
